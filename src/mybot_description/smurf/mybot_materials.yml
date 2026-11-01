@@ -1,0 +1,50 @@
+{
+  "materials": [
+    {
+      "diffuseColor": {
+        "a": 1.0,
+        "b": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "emissionColor": {
+        "a": 1.0,
+        "b": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "name": "Wheel",
+      "shininess": 0.5,
+      "specularColor": {
+        "a": 1.0,
+        "b": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "transparency": 0.0
+    },
+    {
+      "diffuseColor": {
+        "a": 1.0,
+        "b": 0.0,
+        "g": 0.3686274509803922,
+        "r": 0.8
+      },
+      "emissionColor": {
+        "a": 1.0,
+        "b": 0.0,
+        "g": 0.0,
+        "r": 0.0
+      },
+      "name": "chassis",
+      "shininess": 0.5,
+      "specularColor": {
+        "a": 1.0,
+        "b": 0.0,
+        "g": 0.3686274509803922,
+        "r": 0.8
+      },
+      "transparency": 0.0
+    }
+  ]
+}

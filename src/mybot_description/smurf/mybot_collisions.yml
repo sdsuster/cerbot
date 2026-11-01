@@ -1,0 +1,122 @@
+{
+  "collisions": [
+    {
+      "geometry": {
+        "geometry_type": "box",
+        "size": [
+          0.11254576593637466,
+          0.26126694679260254,
+          0.09244830906391144
+        ]
+      },
+      "link": "chassis_link",
+      "name": "chassis_collision",
+      "origin": {
+        "position": [
+          3.673136234283447e-05,
+          6.563961505889893e-05,
+          0.00016086921095848083
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "cylinder",
+        "length": 0.030222270637750626,
+        "radius": 0.03273904323577881
+      },
+      "link": "wheel_front_left_link",
+      "name": "wheel_front_left_collision",
+      "origin": {
+        "position": [
+          4.470348358154297e-08,
+          -3.725290298461914e-08,
+          -7.450580596923828e-09
+        ],
+        "relative_to": "wheel_front_left_link",
+        "rotation": [
+          -1.4210854715202004e-14,
+          0.0,
+          0.0
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "cylinder",
+        "length": 0.030222270637750626,
+        "radius": 0.03273904323577881
+      },
+      "link": "wheel_front_right_link",
+      "name": "wheel_front_right_collision",
+      "origin": {
+        "position": [
+          3.3527612686157227e-08,
+          -4.470348358154297e-08,
+          0.0
+        ],
+        "relative_to": "wheel_front_right_link",
+        "rotation": [
+          -3.141592502594005,
+          -2.842170943040401e-14,
+          0.0
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "cylinder",
+        "length": 0.030222274363040924,
+        "radius": 0.03273904696106911
+      },
+      "link": "wheel_rear_left_link",
+      "name": "wheel_rear_left_collision",
+      "origin": {
+        "position": [
+          3.3527612686157227e-08,
+          -2.9802322387695312e-08,
+          -2.9802322387695312e-08
+        ],
+        "relative_to": "wheel_rear_left_link",
+        "rotation": [
+          -4.2632565839671906e-14,
+          0.0,
+          7.105439216062263e-15
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "cylinder",
+        "length": 0.030222274363040924,
+        "radius": 0.03273904696106911
+      },
+      "link": "wheel_rear_right_link",
+      "name": "wheel_rear_right_collision",
+      "origin": {
+        "position": [
+          2.2351741790771484e-08,
+          -4.470348358154297e-08,
+          -2.2351741790771484e-08
+        ],
+        "relative_to": "wheel_rear_right_link",
+        "rotation": [
+          1.4210853868169056e-14,
+          0.0,
+          -7.105423969469213e-15
+        ]
+      },
+      "primitives": []
+    }
+  ]
+}

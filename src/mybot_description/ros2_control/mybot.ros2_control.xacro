@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="mybot_ros2_control" params="name">
+
+    <ros2_control name="${name}" type="system">
+      <hardware>
+        <plugin>mybot_hardware/DrivingHardwareInterface</plugin>
+        <param name="steering_channel">15</param>
+        <param name="steering_min">90</param>
+        <param name="steering_max">150</param>
+
+      </hardware>
+
+      <joint name="steer_front_left_joint">
+        <param name="type">steer</param>
+        <command_interface name="position">
+          <param name="min">-0.35</param>
+          <param name="max">0.35</param>
+        </command_interface>
+        <state_interface name="position"/>
+      </joint>
+      <joint name="steer_front_right_joint">
+        <param name="type">steer</param>
+        <command_interface name="position">
+          <param name="min">-0.35</param>
+          <param name="max">0.35</param>
+        </command_interface>
+        <state_interface name="position"/>
+      </joint>
+      <joint name="wheel_front_left_link_joint">
+        <state_interface name="position"/>
+      </joint>
+      <joint name="wheel_front_right_link_joint">
+        <state_interface name="position"/>
+      </joint>
+      <joint name="wheel_rear_left_link_joint">
+        <command_interface name="velocity">
+          <param name="min">-1</param>
+          <param name="max">1</param>
+        </command_interface>
+        <state_interface name="position"/>
+      </joint>
+      <joint name="wheel_rear_right_link_joint">
+        <command_interface name="velocity">
+          <param name="min">-1</param>
+          <param name="max">1</param>
+        </command_interface>
+        <state_interface name="position"/>
+      </joint>
+    </ros2_control>
+
+  </xacro:macro>
+
+</robot>

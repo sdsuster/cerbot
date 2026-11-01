@@ -1,0 +1,152 @@
+<robot name="mybot" version="1.0">
+  <joint name="steer_front_left_joint" type="revolute">
+    <limit lower="-0.35000" upper="0.35000" effort="0.56900" velocity="2.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="-0.05500 0.06307 -0.02600"/>
+    <parent link="chassis_link"/>
+    <child link="steer_front_left"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+  <joint name="wheel_front_left_link_joint" type="continuous">
+    <limit lower="0.00000" upper="0.00000" effort="0.56900" velocity="29.32000"/>
+    <origin rpy="-0.00000 -1.57080 0.00000" xyz="-0.02000 0.00000 0.00023"/>
+    <parent link="steer_front_left"/>
+    <child link="wheel_front_left_link"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+  <joint name="steer_front_right_joint" type="revolute">
+    <limit lower="-0.35000" upper="0.35000" effort="0.56900" velocity="2.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.05500 0.06307 -0.02600"/>
+    <parent link="chassis_link"/>
+    <child link="steer_front_right"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+  <joint name="wheel_front_right_link_joint" type="continuous">
+    <limit lower="0.00000" upper="0.00000" effort="0.56900" velocity="29.32000"/>
+    <origin rpy="3.14159 -1.57080 -0.00000" xyz="0.02046 0.00000 0.00023"/>
+    <parent link="steer_front_right"/>
+    <child link="wheel_front_right_link"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+  <joint name="wheel_rear_left_link_joint" type="continuous">
+    <limit lower="0.00000" upper="0.00000" effort="0.56900" velocity="29.32000"/>
+    <origin rpy="0.00000 -1.57080 0.00000" xyz="-0.07600 -0.08249 -0.02577"/>
+    <parent link="chassis_link"/>
+    <child link="wheel_rear_left_link"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+  <joint name="wheel_rear_right_link_joint" type="continuous">
+    <limit lower="0.00000" upper="0.00000" effort="0.56900" velocity="29.32000"/>
+    <origin rpy="3.14159 -1.57080 -0.00000" xyz="0.07600 -0.08249 -0.02577"/>
+    <parent link="chassis_link"/>
+    <child link="wheel_rear_right_link"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+  <link name="chassis_link">
+    <collision name="chassis_collision">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00004 0.00007 0.00016"/>
+      <geometry>
+        <box size="0.11255 0.26127 0.09245"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00385" ixy="-0.00000" ixz="-0.00000" iyy="0.00161" iyz="-0.00008" izz="0.00384"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00016 -0.01661 -0.00275"/>
+      <mass value="0.80000"/>
+    </inertial>
+    <visual name="chassis">
+      <material name="chassis"/>
+      <origin rpy="-1.57080 0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://meshes/stl/chassis.stl" scale="0.00080 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="steer_front_left"/>
+  <link name="wheel_front_left_link">
+    <collision name="wheel_front_left_collision">
+      <origin rpy="-0.00000 0.00000 0.00000" xyz="0.00000 -0.00000 -0.00000"/>
+      <geometry>
+        <cylinder radius="0.03274" length="0.03022"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00003" ixy="-0.00000" ixz="-0.00000" iyy="0.00002" iyz="-0.00000" izz="0.00002"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.00000 -0.00000"/>
+      <mass value="0.05000"/>
+    </inertial>
+    <visual name="wheel_front_left">
+      <material name="Wheel"/>
+      <origin rpy="0.00000 0.00000 -0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://meshes/stl/wheel_front_left.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="steer_front_right"/>
+  <link name="wheel_front_right_link">
+    <collision name="wheel_front_right_collision">
+      <origin rpy="-3.14159 -0.00000 0.00000" xyz="0.00000 -0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.03274" length="0.03022"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00003" ixy="-0.00000" ixz="-0.00000" iyy="0.00002" iyz="0.00000" izz="0.00002"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.00000 -0.00000"/>
+      <mass value="0.05000"/>
+    </inertial>
+    <visual name="wheel_front_right">
+      <material name="Wheel"/>
+      <origin rpy="-0.00000 -0.00000 -3.14159" xyz="0.00000 -0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://meshes/stl/wheel_front_right.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="wheel_rear_left_link">
+    <collision name="wheel_rear_left_collision">
+      <origin rpy="-0.00000 0.00000 0.00000" xyz="0.00000 -0.00000 -0.00000"/>
+      <geometry>
+        <cylinder radius="0.03274" length="0.03022"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00003" ixy="0.00000" ixz="-0.00000" iyy="0.00002" iyz="-0.00000" izz="0.00002"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.00000 -0.00000"/>
+      <mass value="0.05000"/>
+    </inertial>
+    <visual name="wheel_rear_left">
+      <material name="Wheel"/>
+      <origin rpy="-0.00000 -0.00000 0.00000" xyz="0.00000 -0.00000 0.00000"/>
+      <geometry>
+        <mesh filename="package://meshes/stl/wheel_rear_left.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="wheel_rear_right_link">
+    <collision name="wheel_rear_right_collision">
+      <origin rpy="0.00000 0.00000 -0.00000" xyz="0.00000 -0.00000 -0.00000"/>
+      <geometry>
+        <cylinder radius="0.03274" length="0.03022"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00003" ixy="-0.00000" ixz="-0.00000" iyy="0.00002" iyz="0.00000" izz="0.00002"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.00000 -0.00000"/>
+      <mass value="0.05000"/>
+    </inertial>
+    <visual name="wheel_rear_right">
+      <material name="Wheel"/>
+      <origin rpy="-0.00000 -0.00000 -3.14159" xyz="-0.00000 -0.00000 -0.00000"/>
+      <geometry>
+        <mesh filename="package://meshes/stl/wheel_rear_right.stl" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <material name="Wheel">
+    <color rgba="0.00000 0.00000 0.00000 1.00000"/>
+  </material>
+  <material name="chassis">
+    <color rgba="0.80000 0.36863 0.00000 1.00000"/>
+  </material>
+</robot>

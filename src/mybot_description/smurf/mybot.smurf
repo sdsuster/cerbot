@@ -1,0 +1,16 @@
+{
+  "additional_files": {
+    "sdf": "..\\sdf\\mybot.sdf"
+  },
+  "description": "",
+  "files": [
+    "..\\urdf\\mybot.urdf",
+    "mybot_collisions.yml",
+    "mybot_joints.yml",
+    "mybot_links.yml",
+    "mybot_materials.yml",
+    "mybot_visuals.yml"
+  ],
+  "modelname": "mybot",
+  "version": "0.0.0"
+}

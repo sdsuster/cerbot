@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- 4 Wheel Robot with front steering and rear drive -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mybot_robot">
+  <xacro:arg name="prefix" default="" />
+
+  <xacro:include filename="$(find mybot_description)/urdf/mybot.urdf" />
+
+  <xacro:include filename="$(find mybot_description)/ros2_control/mybot.ros2_control.xacro" />
+
+  <!-- <xacro:mybot_robot prefix="$(arg prefix)" /> -->
+
+  <xacro:mybot_ros2_control
+    name="MyBot" />
+    <!-- prefix="$(arg prefix)"  -->
+
+</robot>

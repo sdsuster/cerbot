@@ -1,0 +1,38 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 2  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    ackermann_steering_controller:
+      type: ackermann_steering_controller/AckermannSteeringController
+ackermann_steering_controller:
+  ros__parameters:
+
+    traction_joints_names: ['wheel_rear_left_link_joint', 'wheel_rear_right_link_joint', 'wheel_front_left_link_joint', 'wheel_front_right_link_joint']
+    steering_joints_names: ['steer_front_left_joint', 'steer_front_right_joint']
+
+    # Robot geometry (metres)
+    wheelbase: 0.325
+    traction_wheels_radius: 0.05
+
+    # REQUIRED: replace 0.20 with your measured rear wheel track width
+    traction_track_width: 0.20
+
+    # Optional: only set this if the front steering track width differs
+    # from the rear track width.
+    # steering_track_width: 0.20
+
+    reference_timeout: 1.0
+
+    open_loop: true
+    position_feedback: false
+    velocity_rolling_window_size: 10
+
+    base_frame_id: chassis_link
+    odom_frame_id: odom
+    enable_odom_tf: false
+
+    twist_covariance_diagonal: [0.0, 7.0, 14.0, 21.0, 28.0, 35.0]
+    pose_covariance_diagonal: [0.0, 7.0, 14.0, 21.0, 28.0, 35.0]

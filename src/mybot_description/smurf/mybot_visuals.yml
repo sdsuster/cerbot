@@ -1,0 +1,249 @@
+{
+  "visuals": [
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "..\\meshes\\stl\\chassis.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.000800000037997961,
+                    0.0010000000474974513,
+                    0.0010000000474974513
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.000800000037997961,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ],
+        "unique_name": "chassis"
+      },
+      "name": "chassis",
+      "origin": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          -1.570796370506284,
+          2.220446049250313e-16,
+          0.0
+        ]
+      },
+      "original_name": "chassis"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "..\\meshes\\stl\\wheel_front_left.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.0010000000474974513,
+                    0.0010000000474974513,
+                    0.0010000000474974513
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ],
+        "unique_name": "wheel_front_left"
+      },
+      "name": "wheel_front_left",
+      "origin": {
+        "position": [
+          7.450580596923828e-09,
+          0.0,
+          7.450580596923828e-09
+        ],
+        "relative_to": "wheel_front_left_link",
+        "rotation": [
+          1.343587996416316e-07,
+          0.0,
+          -1.3234889800848443e-21
+        ]
+      },
+      "original_name": "wheel_front_left"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "..\\meshes\\stl\\wheel_front_right.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.0010000000474974513,
+                    0.0010000000474974513,
+                    0.0010000000474974513
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ],
+        "unique_name": "wheel_front_right"
+      },
+      "name": "wheel_front_right",
+      "origin": {
+        "position": [
+          0.0,
+          -7.450580596923828e-09,
+          2.2351741790771484e-08
+        ],
+        "relative_to": "wheel_front_right_link",
+        "rotation": [
+          -1.5099578831723193e-07,
+          -2.7020504944630375e-07,
+          -3.1415926535897523
+        ]
+      },
+      "original_name": "wheel_front_right"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "..\\meshes\\stl\\wheel_rear_left.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.0010000000474974513,
+                    0.0010000000474974513,
+                    0.0010000000474974513
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ],
+        "unique_name": "wheel_rear_left"
+      },
+      "name": "wheel_rear_left",
+      "origin": {
+        "position": [
+          0.0,
+          -7.450580596923828e-09,
+          0.0
+        ],
+        "relative_to": "wheel_rear_left_link",
+        "rotation": [
+          -1.4210855562235052e-14,
+          -2.842170943040401e-14,
+          7.105417193205837e-15
+        ]
+      },
+      "original_name": "wheel_rear_left"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "..\\meshes\\stl\\wheel_rear_right.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.0010000000474974513,
+                    0.0010000000474974513,
+                    0.0010000000474974513
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ],
+        "unique_name": "wheel_rear_right"
+      },
+      "name": "wheel_rear_right",
+      "origin": {
+        "position": [
+          -7.450580596923828e-09,
+          -7.450580596923828e-09,
+          -1.4901161193847656e-08
+        ],
+        "relative_to": "wheel_rear_right_link",
+        "rotation": [
+          -1.5099578831723193e-07,
+          -2.7020504944630375e-07,
+          -3.1415926535897523
+        ]
+      },
+      "original_name": "wheel_rear_right"
+    }
+  ]
+}
