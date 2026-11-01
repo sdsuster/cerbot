@@ -40,6 +40,7 @@
           <param name="max">1</param>
         </command_interface>
         <state_interface name="position"/>
+        <state_interface name="velocity"/>
       </joint>
       <joint name="wheel_rear_right_link_joint">
         <command_interface name="velocity">
@@ -47,6 +48,7 @@
           <param name="max">1</param>
         </command_interface>
         <state_interface name="position"/>
+        <state_interface name="velocity"/>
       </joint>
     </ros2_control>
 

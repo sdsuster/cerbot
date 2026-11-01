@@ -10,7 +10,7 @@ controller_manager:
 ackermann_steering_controller:
   ros__parameters:
 
-    traction_joints_names: ['wheel_rear_left_link_joint', 'wheel_rear_right_link_joint', 'wheel_front_left_link_joint', 'wheel_front_right_link_joint']
+    traction_joints_names: ['wheel_rear_left_link_joint', 'wheel_rear_right_link_joint']
     steering_joints_names: ['steer_front_left_joint', 'steer_front_right_joint']
 
     # Robot geometry (metres)

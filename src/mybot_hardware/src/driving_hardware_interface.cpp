@@ -110,6 +110,7 @@ namespace mybot_hardware{
         //     break;
         // }
         // RCLCPP_INFO_THROTTLE(get_logger(), *get_clock(), 500, "%s", ss.str().c_str());
+        servo.set_angle(130);
         return hardware_interface::return_type::OK;
     }
 }

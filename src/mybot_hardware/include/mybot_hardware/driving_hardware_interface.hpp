@@ -5,6 +5,7 @@
 #include "hardware_interface/system_interface.hpp"
 #include <string>
 #include <vector>
+#include "mybot_driver/servo.hpp"
 
 namespace mybot_hardware{
 
@@ -49,6 +50,7 @@ namespace mybot_hardware{
     private:
         std::vector<JoinData> joints;
         int steering_channel = 0;
+        mybot_driver::Servo servo = mybot_driver::Servo(15);
     };
 
     

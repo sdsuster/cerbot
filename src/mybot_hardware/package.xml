@@ -10,7 +10,7 @@
   <buildtool_depend>ament_cmake</buildtool_depend>
   <depend>hardware_interface</depend>
   <depend>pluginlib</depend>
-  <depend>ros2_pca9685</depend>
+  <depend>mybot_driver</depend>
   <depend>rclcpp</depend>
   <depend>rclcpp_lifecycle</depend>
 

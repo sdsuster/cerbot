@@ -73,7 +73,7 @@ pluginlib_export_plugin_description_file(
 )
 
 install(
-  DIRECTORY include
+  DIRECTORY include/
   DESTINATION include
 )
 
@@ -98,5 +98,11 @@ install(
   FILES plugin.xml
   DESTINATION share/${PROJECT_NAME}
 )
-
+ament_export_include_directories(include)
+ament_export_libraries(pca9685_hardware_interface)
+ament_export_dependencies(
+  rclcpp
+  hardware_interface
+  pluginlib
+)
 ament_package()

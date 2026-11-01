@@ -9,7 +9,7 @@ namespace mybot_driver{
         constexpr double MAX_PULSE_US = 2000.0;
 
         constexpr double PWM_PERIOD_US = 20000.0;
-
+        
 
         const double angle = std::clamp(degree, min_degree, max_degree);
 
@@ -20,7 +20,7 @@ namespace mybot_driver{
         return (pulse_us / PWM_PERIOD_US) * 100.0;
     }
 
-    Servo::Servo(int channel_num, int min_us = 500, int max_us=2500, float min_degree = 0., float max_degree = 180.):
+    Servo::Servo(int channel_num, int min_us, int max_us, float min_degree, float max_degree):
         channel_num(channel_num), 
         pca9685_dev_{std::make_unique<Pca9685>()}, 
         min_us(min_us), 
@@ -34,7 +34,9 @@ namespace mybot_driver{
     }
 
     void Servo::set_angle(float degree){
-        
+        if (angle == degree )
+            return;
+        angle = degree;
         pca9685_dev_->Pca9685_LedPwmSet(channel_num, degreeToDutyCycle(degree));
     }
 }

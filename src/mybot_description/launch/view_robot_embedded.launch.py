@@ -69,6 +69,9 @@ def generate_launch_description():
                     / "config"
                     / "mybot_controllers.yaml"
                 ],
+                remappings=[
+                    ("~/robot_description", "/robot_description"),
+                ],
                 output="both",
             ),
             # Node(
@@ -103,19 +106,6 @@ def generate_launch_description():
             #     name="joint_state_publisher",
             #     output="both",
             # ),
-            Node(
-                package="rviz2",
-                executable="rviz2",
-                name="rviz2",
-                # output="log",
-                arguments=[
-                    "-d",
-                    PathSubstitution(FindPackageShare(LaunchConfiguration("description_package")))
-                    / "rviz"
-                    / "urdf.rviz",
-                ],
-                condition=IfCondition(LaunchConfiguration("gui")),
-            ),
             Node(
                 package="controller_manager",
                 executable="spawner",
