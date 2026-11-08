@@ -11,6 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import platform
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
@@ -19,7 +20,10 @@ from launch.substitutions import Command, LaunchConfiguration, PathSubstitution
 
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
+# Automatically detect hardware platform
+architecture = platform.machine()
 
+use_mock_hardware = "false" if architecture == "aarch64" else "true"
 
 def generate_launch_description():
     return LaunchDescription(
@@ -95,6 +99,9 @@ def generate_launch_description():
                                 " ",
                                 "prefix:=",
                                 LaunchConfiguration("prefix"),
+                                " ",
+                                "use_mock_hardware:=",
+                                use_mock_hardware,
                             ]
                         )
                     }
@@ -126,6 +133,7 @@ def generate_launch_description():
                 arguments=[
                     "joint_state_broadcaster",
                     "ackermann_steering_controller",
+                    "camera_arm_controller",
                     "--param-file",
                     PathSubstitution(FindPackageShare("mybot_description"))
                     / "config"
@@ -142,6 +150,7 @@ def generate_launch_description():
                 arguments=[
                     "joint_state_broadcaster",
                     "ackermann_steering_controller",
+                    "camera_arm_controller",
                     "--param-file",
                     PathSubstitution(FindPackageShare("mybot_description"))
                     / "config"

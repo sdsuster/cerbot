@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mybot">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import mybot urdf file -->
+    <xacro:include filename="$(find mybot_description)/urdf/mybot.urdf" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="mybot.ros2_control.xacro" />
+
+
+    <xacro:mybot_ros2_control name="CameraArm" initial_positions_file="$(arg initial_positions_file)"/>
+
+</robot>

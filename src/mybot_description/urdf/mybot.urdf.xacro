@@ -2,6 +2,8 @@
 <!-- 4 Wheel Robot with front steering and rear drive -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mybot_robot">
   <xacro:arg name="prefix" default="" />
+  <xacro:arg name="use_mock_hardware" default="false"/>
+  <xacro:arg name="initial_positions_file" default="$(find mybot_moveit_config)/config/initial_positions.yaml" />
 
   <xacro:include filename="$(find mybot_description)/urdf/mybot.urdf" />
 
@@ -9,8 +11,13 @@
 
   <!-- <xacro:mybot_robot prefix="$(arg prefix)" /> -->
 
-  <xacro:mybot_ros2_control
-    name="MyBot" />
-    <!-- prefix="$(arg prefix)"  -->
 
+  <xacro:mybot_ros2_control
+    name="MyBot"
+    use_mock_hardware="$(arg use_mock_hardware)"
+  />
+
+
+  <xacro:include filename="$(find mybot_moveit_config)/config/mybot.ros2_control.xacro" />
+  <xacro:mybot_ros2_control name="CameraArm" initial_positions_file="$(arg initial_positions_file)"/>
 </robot>

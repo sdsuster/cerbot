@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: mybot_description
+    relative_path: urdf/mybot.urdf
+  srdf:
+    relative_path: config/mybot.srdf
+  package_settings:
+    author_name: Jo
+    author_email: jo@todo.todo
+    generated_timestamp: 1794131553
