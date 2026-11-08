@@ -1,0 +1,213 @@
+{
+  "links": [
+    {
+      "model": {
+        "name": "mybot"
+      },
+      "name": "base_link",
+      "originRoot": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          0.0,
+          0.0,
+          -6.617445294854674e-24
+        ]
+      },
+      "visuals": []
+    },
+    {
+      "model": {
+        "name": ""
+      },
+      "name": "chassis_link",
+      "originRoot": {
+        "position": [
+          -4.14969299075701e-18,
+          -0.01868855208158493,
+          1.4109464707701136e-09
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          -7.549792258032535e-08,
+          -2.220446049250313e-16,
+          -2.220445916901415e-16
+        ]
+      },
+      "visuals": [
+        "chassis",
+        "camera_base",
+        "servo_1"
+      ]
+    },
+    {
+      "name": "servo_1_link",
+      "originRoot": {
+        "position": [
+          3.890406219397846e-09,
+          0.06326717883348465,
+          0.12397032231092453
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          -2.930988785010413e-14,
+          7.549792968575275e-08,
+          1.5707960128784442
+        ]
+      },
+      "visuals": [
+        "servo_2"
+      ]
+    },
+    {
+      "name": "camera_bracket_link",
+      "originRoot": {
+        "position": [
+          4.573562861764913e-09,
+          0.06613252311944962,
+          0.14341336488723755
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          1.5707965421311938,
+          -1.396263500348019,
+          -1.5707966613404984
+        ]
+      },
+      "visuals": [
+        "camera_bracket"
+      ]
+    },
+    {
+      "name": "camera_bracket_collision_link",
+      "originRoot": {
+        "position": [
+          -2.4623666831757873e-05,
+          0.13529597222805023,
+          0.09143040329217911
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          3.1415926021195095,
+          -0.5609340386802713,
+          1.5707964022928054
+        ]
+      },
+      "visuals": []
+    },
+    {
+      "name": "steer_front_left",
+      "originRoot": {
+        "position": [
+          -0.054999981075525284,
+          0.04438242316246033,
+          -0.025999998673796654
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          -7.549792258032535e-08,
+          -2.220446049250313e-16,
+          -2.220445916901415e-16
+        ]
+      },
+      "visuals": []
+    },
+    {
+      "name": "wheel_front_left_link",
+      "originRoot": {
+        "position": [
+          -0.07499997317790985,
+          0.04438241571187973,
+          -0.025772269815206528
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          -0.23602091355948332,
+          -1.5707960039273368,
+          0.23602077920065503
+        ]
+      },
+      "visuals": [
+        "wheel_front_left"
+      ]
+    },
+    {
+      "name": "steer_front_right",
+      "originRoot": {
+        "position": [
+          0.054999981075525284,
+          0.04438242316246033,
+          -0.025999998673796654
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          -7.549792258032535e-08,
+          -2.220446049250313e-16,
+          -2.220445916901415e-16
+        ]
+      },
+      "visuals": []
+    },
+    {
+      "name": "wheel_front_right_link",
+      "originRoot": {
+        "position": [
+          0.0754600465297699,
+          0.04438290745019913,
+          -0.025772269815206528
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          2.9055717210132617,
+          -1.570796003927336,
+          0.23602078158072803
+        ]
+      },
+      "visuals": [
+        "wheel_front_right"
+      ]
+    },
+    {
+      "name": "wheel_rear_left_link",
+      "originRoot": {
+        "position": [
+          -0.07599996775388718,
+          -0.10118317604064941,
+          -0.025772253051400185
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          -0.23602060917745762,
+          -1.5707960039273485,
+          0.23602078402296914
+        ]
+      },
+      "visuals": [
+        "wheel_rear_left"
+      ]
+    },
+    {
+      "name": "wheel_rear_right_link",
+      "originRoot": {
+        "position": [
+          0.07599996775388718,
+          -0.10118317604064941,
+          -0.025772254914045334
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          2.9055725482536445,
+          -1.5707960039273408,
+          0.23602073316909578
+        ]
+      },
+      "visuals": [
+        "wheel_rear_right"
+      ]
+    }
+  ]
+}

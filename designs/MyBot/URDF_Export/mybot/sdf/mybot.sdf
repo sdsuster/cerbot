@@ -1,0 +1,533 @@
+<sdf version="1.9">
+<model name="mybot" canonical_link="base_link">
+  <joint name="chassis_link_joint" type="fixed">
+    <pose relative_to="base_link">-0.00000 -0.01869 0.00000 -0.00000 -0.00000 -0.00000</pose>
+    <parent>base_link</parent>
+    <child>chassis_link</child>
+    <axis/>
+    <axis2>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+      </limit>
+    </axis2>
+  </joint>
+  <joint name="servo_1_link_joint" type="revolute">
+    <pose relative_to="chassis_link">0.00000 0.08196 0.12397 -0.00000 0.00000 1.57080</pose>
+    <parent>chassis_link</parent>
+    <child>servo_1_link</child>
+    <axis>
+      <limit>
+        <lower>-1.57080</lower>
+        <upper>1.57080</upper>
+        <effort>1.27000</effort>
+        <velocity>5.51000</velocity>
+      </limit>
+      <xyz>0.00000 0.00000 1.00000</xyz>
+    </axis>
+    <axis2>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>1.27000</effort>
+        <velocity>5.51000</velocity>
+      </limit>
+    </axis2>
+  </joint>
+  <joint name="camera_bracket_link_joint" type="revolute">
+    <pose relative_to="servo_1_link">0.00287 0.00000 0.01944 1.57080 -1.39626 -3.14159</pose>
+    <parent>servo_1_link</parent>
+    <child>camera_bracket_link</child>
+    <axis>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>3.14159</upper>
+        <effort>1.27000</effort>
+        <velocity>5.51000</velocity>
+      </limit>
+      <xyz>0.00000 0.00000 -1.00000</xyz>
+    </axis>
+    <axis2>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>1.27000</effort>
+        <velocity>5.51000</velocity>
+      </limit>
+    </axis2>
+  </joint>
+  <joint name="camera_bracket_collision_link_joint" type="fixed">
+    <pose relative_to="camera_bracket_link">-0.06320 0.05909 0.00002 -1.57080 -0.00000 1.18440</pose>
+    <parent>camera_bracket_link</parent>
+    <child>camera_bracket_collision_link</child>
+    <axis/>
+    <axis2>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+      </limit>
+    </axis2>
+  </joint>
+  <joint name="steer_front_left_joint" type="revolute">
+    <pose relative_to="chassis_link">-0.05500 0.06307 -0.02600 -0.00000 0.00000 -0.00000</pose>
+    <parent>chassis_link</parent>
+    <child>steer_front_left</child>
+    <axis>
+      <limit>
+        <lower>-0.35000</lower>
+        <upper>0.35000</upper>
+        <effort>0.56900</effort>
+        <velocity>2.00000</velocity>
+      </limit>
+      <xyz>0.00000 0.00000 1.00000</xyz>
+    </axis>
+    <axis2>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>0.56900</effort>
+        <velocity>2.00000</velocity>
+      </limit>
+    </axis2>
+  </joint>
+  <joint name="wheel_front_left_link_joint" type="continuous">
+    <pose relative_to="steer_front_left">-0.02000 -0.00000 0.00023 -0.00000 -1.57080 0.00000</pose>
+    <parent>steer_front_left</parent>
+    <child>wheel_front_left_link</child>
+    <axis>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>0.56900</effort>
+        <velocity>29.32000</velocity>
+      </limit>
+      <xyz>0.00000 0.00000 1.00000</xyz>
+    </axis>
+    <axis2>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>0.56900</effort>
+        <velocity>29.32000</velocity>
+      </limit>
+    </axis2>
+  </joint>
+  <joint name="steer_front_right_joint" type="revolute">
+    <pose relative_to="chassis_link">0.05500 0.06307 -0.02600 -0.00000 0.00000 -0.00000</pose>
+    <parent>chassis_link</parent>
+    <child>steer_front_right</child>
+    <axis>
+      <limit>
+        <lower>-0.35000</lower>
+        <upper>0.35000</upper>
+        <effort>0.56900</effort>
+        <velocity>2.00000</velocity>
+      </limit>
+      <xyz>0.00000 0.00000 1.00000</xyz>
+    </axis>
+    <axis2>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>0.56900</effort>
+        <velocity>2.00000</velocity>
+      </limit>
+    </axis2>
+  </joint>
+  <joint name="wheel_front_right_link_joint" type="continuous">
+    <pose relative_to="steer_front_right">0.02046 0.00000 0.00023 3.14159 -1.57080 0.00000</pose>
+    <parent>steer_front_right</parent>
+    <child>wheel_front_right_link</child>
+    <axis>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>0.56900</effort>
+        <velocity>29.32000</velocity>
+      </limit>
+      <xyz>0.00000 0.00000 -1.00000</xyz>
+    </axis>
+    <axis2>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>0.56900</effort>
+        <velocity>29.32000</velocity>
+      </limit>
+    </axis2>
+  </joint>
+  <joint name="wheel_rear_left_link_joint" type="continuous">
+    <pose relative_to="chassis_link">-0.07600 -0.08249 -0.02577 0.00000 -1.57080 -0.00000</pose>
+    <parent>chassis_link</parent>
+    <child>wheel_rear_left_link</child>
+    <axis>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>0.56900</effort>
+        <velocity>29.32000</velocity>
+      </limit>
+      <xyz>0.00000 0.00000 1.00000</xyz>
+    </axis>
+    <axis2>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>0.56900</effort>
+        <velocity>29.32000</velocity>
+      </limit>
+    </axis2>
+  </joint>
+  <joint name="wheel_rear_right_link_joint" type="continuous">
+    <pose relative_to="chassis_link">0.07600 -0.08249 -0.02577 -3.14159 -1.57080 0.00000</pose>
+    <parent>chassis_link</parent>
+    <child>wheel_rear_right_link</child>
+    <axis>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>0.56900</effort>
+        <velocity>29.32000</velocity>
+      </limit>
+      <xyz>0.00000 0.00000 -1.00000</xyz>
+    </axis>
+    <axis2>
+      <limit>
+        <lower>0.00000</lower>
+        <upper>0.00000</upper>
+        <effort>0.56900</effort>
+        <velocity>29.32000</velocity>
+      </limit>
+    </axis2>
+  </joint>
+  <link name="base_link"/>
+  <link name="chassis_link">
+    <collision name="camera_base_collision">
+      <pose relative_to="chassis_link">0.00000 0.04933 0.06448 0.00000 -0.00000 1.57080</pose>
+      <geometry>
+        <box>
+          <size>0.08975 0.08975 0.03390</size>
+        </box>
+      </geometry>
+      <surface>
+        <contact/>
+      </surface>
+    </collision>
+    <collision name="chassis_collision">
+      <pose relative_to="chassis_link">0.00004 0.00007 0.00016 0.00000 0.00000 -0.00000</pose>
+      <geometry>
+        <box>
+          <size>0.11255 0.26127 0.09245</size>
+        </box>
+      </geometry>
+      <surface>
+        <contact/>
+      </surface>
+    </collision>
+    <collision name="servo_1_collision">
+      <pose relative_to="chassis_link">0.00000 0.07230 0.10509 -0.00000 0.00000 1.57080</pose>
+      <geometry>
+        <box>
+          <size>0.05396 0.01980 0.04851</size>
+        </box>
+      </geometry>
+      <surface>
+        <contact/>
+      </surface>
+    </collision>
+    <inertial>
+      <inertia>
+        <ixx>0.00498</ixx>
+        <ixy>-0.00034</ixy>
+        <ixz>-0.00097</ixz>
+        <iyy>0.00248</iyy>
+        <iyz>-0.00195</iyz>
+        <izz>0.00484</izz>
+      </inertia>
+      <pose relative_to="chassis_link">0.00015 -0.01064 0.00401 0.00000 0.00000 0.00000</pose>
+      <mass>0.87000</mass>
+    </inertial>
+    <visual name="camera_base">
+      <pose relative_to="chassis_link">0.00000 0.04932 0.04730 0.00000 -0.00000 1.57080</pose>
+      <geometry>
+        <mesh>
+          <uri>package://mybot_description/meshes/stl/camera_base.stl</uri>
+          <scale>0.01000 0.01000 0.01000</scale>
+        </mesh>
+      </geometry>
+    </visual>
+    <visual name="chassis">
+      <material>
+        <diffuse>0.80000 0.71765 0.00000 1.00000</diffuse>
+        <specular>0.80000 0.71765 0.00000 1.00000</specular>
+        <emissive>0.00000 0.00000 0.00000 1.00000</emissive>
+      </material>
+      <pose relative_to="chassis_link">0.00000 0.00000 0.00000 -1.57080 0.00000 0.00000</pose>
+      <geometry>
+        <mesh>
+          <uri>package://mybot_description/meshes/stl/chassis.stl</uri>
+          <scale>0.00080 0.00100 0.00100</scale>
+        </mesh>
+      </geometry>
+    </visual>
+    <visual name="servo_1">
+      <material>
+        <diffuse>0.00784 0.01176 0.80000 1.00000</diffuse>
+        <specular>0.00784 0.01176 0.80000 1.00000</specular>
+        <emissive>0.00000 0.00000 0.00000 1.00000</emissive>
+      </material>
+      <pose relative_to="chassis_link">0.00000 0.08196 0.13056 -0.00000 0.00000 1.57080</pose>
+      <geometry>
+        <mesh>
+          <uri>package://mybot_description/meshes/stl/servo.stl</uri>
+          <scale>0.01000 0.01000 0.01000</scale>
+        </mesh>
+      </geometry>
+    </visual>
+  </link>
+  <link name="wheel_rear_right_link">
+    <collision name="wheel_rear_right_collision">
+      <pose relative_to="wheel_rear_right_link">0.00000 -0.00000 -0.00000 -0.00000 0.00000 0.00000</pose>
+      <geometry>
+        <cylinder>
+          <radius>0.03274</radius>
+          <length>0.03022</length>
+        </cylinder>
+      </geometry>
+      <surface>
+        <contact/>
+      </surface>
+    </collision>
+    <inertial>
+      <inertia>
+        <ixx>0.00003</ixx>
+        <ixy>0.00000</ixy>
+        <ixz>-0.00000</ixz>
+        <iyy>0.00002</iyy>
+        <iyz>0.00000</iyz>
+        <izz>0.00002</izz>
+      </inertia>
+      <pose relative_to="wheel_rear_right_link">-0.00000 0.00000 -0.00000 0.00000 0.00000 0.00000</pose>
+      <mass>0.05000</mass>
+    </inertial>
+    <visual name="wheel_rear_right">
+      <material>
+        <diffuse>0.00000 0.00000 0.00000 1.00000</diffuse>
+        <specular>0.00000 0.00000 0.00000 1.00000</specular>
+        <emissive>0.00000 0.00000 0.00000 1.00000</emissive>
+      </material>
+      <pose relative_to="wheel_rear_right_link">-0.00000 0.00000 0.00000 -0.00000 0.00000 -0.00000</pose>
+      <geometry>
+        <mesh>
+          <uri>package://mybot_description/meshes/stl/wheel_rear_left.001.stl</uri>
+          <scale>0.00100 0.00100 0.00100</scale>
+        </mesh>
+      </geometry>
+    </visual>
+  </link>
+  <link name="servo_1_link">
+    <collision name="servo_2_collision">
+      <pose relative_to="servo_1_link">-0.00860 -0.00038 0.01945 -0.00000 0.00000 0.00000</pose>
+      <geometry>
+        <box>
+          <size>0.05488 0.04934 0.02014</size>
+        </box>
+      </geometry>
+      <surface>
+        <contact/>
+      </surface>
+    </collision>
+    <visual name="servo_2">
+      <material>
+        <diffuse>0.00784 0.01176 0.80000 1.00000</diffuse>
+        <specular>0.00784 0.01176 0.80000 1.00000</specular>
+        <emissive>0.00000 0.00000 0.00000 1.00000</emissive>
+      </material>
+      <pose relative_to="servo_1_link">0.00129 0.02270 0.01944 -0.00000 -0.00000 0.00000</pose>
+      <geometry>
+        <mesh>
+          <uri>package://mybot_description/meshes/stl/servo.001.stl</uri>
+          <scale>0.01000 0.01000 0.01000</scale>
+        </mesh>
+      </geometry>
+    </visual>
+  </link>
+  <link name="camera_bracket_link">
+    <collision name="camera_bracket_collision">
+      <pose relative_to="camera_bracket_link">-0.01583 0.01492 0.00002 -1.57080 -0.00000 0.78540</pose>
+      <geometry>
+        <box>
+          <size>0.02505 0.05611 0.06262</size>
+        </box>
+      </geometry>
+      <surface>
+        <contact/>
+      </surface>
+    </collision>
+    <collision name="camera_collision">
+      <pose relative_to="camera_bracket_link">-0.06779 0.06030 0.00002 -1.57080 -0.00000 1.11370</pose>
+      <geometry>
+        <box>
+          <size>0.03300 0.07392 0.08250</size>
+        </box>
+      </geometry>
+      <surface>
+        <contact/>
+      </surface>
+    </collision>
+    <visual name="camera_bracket">
+      <material>
+        <diffuse>0.80000 0.00000 0.03529 1.00000</diffuse>
+        <specular>0.80000 0.00000 0.03529 1.00000</specular>
+        <emissive>0.00000 0.00000 0.00000 1.00000</emissive>
+      </material>
+      <pose relative_to="camera_bracket_link">-0.00132 -0.00000 0.00000 -1.57080 -0.00000 -2.35619</pose>
+      <geometry>
+        <mesh>
+          <uri>package://mybot_description/meshes/stl/camera_bracket.001.stl</uri>
+          <scale>0.00100 0.00100 0.00100</scale>
+        </mesh>
+      </geometry>
+    </visual>
+  </link>
+  <link name="camera_bracket_collision_link">
+    <sensor name="camera_sensor" type="camera">
+      <pose relative_to="camera_bracket_collision_link">-0.00000 0.00000 -0.00000 0.00000 -0.00000 -0.00000</pose>
+      <always_on>1</always_on>
+      <visualize>0</visualize>
+      <topic/>
+      <enable_metrics>0</enable_metrics>
+      <camera name="camera_sensor">
+        <pose relative_to="camera_bracket_collision_link">-0.00000 0.00000 -0.00000 0.00000 -0.00000 -0.00000</pose>
+        <horizontal_fov>1.57080</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+        </image>
+      </camera>
+    </sensor>
+  </link>
+  <link name="steer_front_left"/>
+  <link name="wheel_front_left_link">
+    <collision name="wheel_front_left_collision">
+      <pose relative_to="wheel_front_left_link">0.00000 -0.00000 -0.00000 0.00000 -0.00000 -0.00000</pose>
+      <geometry>
+        <cylinder>
+          <radius>0.03274</radius>
+          <length>0.03022</length>
+        </cylinder>
+      </geometry>
+      <surface>
+        <contact/>
+      </surface>
+    </collision>
+    <inertial>
+      <inertia>
+        <ixx>0.00003</ixx>
+        <ixy>-0.00000</ixy>
+        <ixz>-0.00000</ixz>
+        <iyy>0.00002</iyy>
+        <iyz>-0.00000</iyz>
+        <izz>0.00002</izz>
+      </inertia>
+      <pose relative_to="wheel_front_left_link">-0.00000 0.00000 -0.00000 0.00000 0.00000 0.00000</pose>
+      <mass>0.05000</mass>
+    </inertial>
+    <visual name="wheel_front_left">
+      <material>
+        <diffuse>0.00000 0.00000 0.00000 1.00000</diffuse>
+        <specular>0.00000 0.00000 0.00000 1.00000</specular>
+        <emissive>0.00000 0.00000 0.00000 1.00000</emissive>
+      </material>
+      <pose relative_to="wheel_front_left_link">-0.00000 -0.00000 0.00000 0.00000 -0.00000 -0.00000</pose>
+      <geometry>
+        <mesh>
+          <uri>package://mybot_description/meshes/stl/wheel_front_left.stl</uri>
+          <scale>0.00100 0.00100 0.00100</scale>
+        </mesh>
+      </geometry>
+    </visual>
+  </link>
+  <link name="steer_front_right"/>
+  <link name="wheel_front_right_link">
+    <collision name="wheel_front_right_collision">
+      <pose relative_to="wheel_front_right_link">0.00000 -0.00000 -0.00000 -3.14159 0.00000 0.00000</pose>
+      <geometry>
+        <cylinder>
+          <radius>0.03274</radius>
+          <length>0.03022</length>
+        </cylinder>
+      </geometry>
+      <surface>
+        <contact/>
+      </surface>
+    </collision>
+    <inertial>
+      <inertia>
+        <ixx>0.00003</ixx>
+        <ixy>-0.00000</ixy>
+        <ixz>-0.00000</ixz>
+        <iyy>0.00002</iyy>
+        <iyz>0.00000</iyz>
+        <izz>0.00002</izz>
+      </inertia>
+      <pose relative_to="wheel_front_right_link">-0.00000 0.00000 -0.00000 0.00000 0.00000 0.00000</pose>
+      <mass>0.05000</mass>
+    </inertial>
+    <visual name="wheel_front_right">
+      <material>
+        <diffuse>0.00000 0.00000 0.00000 1.00000</diffuse>
+        <specular>0.00000 0.00000 0.00000 1.00000</specular>
+        <emissive>0.00000 0.00000 0.00000 1.00000</emissive>
+      </material>
+      <pose relative_to="wheel_front_right_link">-0.00000 0.00000 0.00000 -0.00000 -0.00000 -3.14159</pose>
+      <geometry>
+        <mesh>
+          <uri>package://mybot_description/meshes/stl/wheel_front_right.stl</uri>
+          <scale>0.00100 0.00100 0.00100</scale>
+        </mesh>
+      </geometry>
+    </visual>
+  </link>
+  <link name="wheel_rear_left_link">
+    <collision name="wheel_rear_left_collision">
+      <pose relative_to="wheel_rear_left_link">0.00000 -0.00000 -0.00000 -0.00000 -0.00000 0.00000</pose>
+      <geometry>
+        <cylinder>
+          <radius>0.03274</radius>
+          <length>0.03022</length>
+        </cylinder>
+      </geometry>
+      <surface>
+        <contact/>
+      </surface>
+    </collision>
+    <inertial>
+      <inertia>
+        <ixx>0.00003</ixx>
+        <ixy>0.00000</ixy>
+        <ixz>-0.00000</ixz>
+        <iyy>0.00002</iyy>
+        <iyz>-0.00000</iyz>
+        <izz>0.00002</izz>
+      </inertia>
+      <pose relative_to="wheel_rear_left_link">-0.00000 0.00000 -0.00000 0.00000 0.00000 0.00000</pose>
+      <mass>0.05000</mass>
+    </inertial>
+    <visual name="wheel_rear_left">
+      <material>
+        <diffuse>0.00000 0.00000 0.00000 1.00000</diffuse>
+        <specular>0.00000 0.00000 0.00000 1.00000</specular>
+        <emissive>0.00000 0.00000 0.00000 1.00000</emissive>
+      </material>
+      <pose relative_to="wheel_rear_left_link">-0.00000 -0.00000 0.00000 -0.00000 -0.00000 0.00000</pose>
+      <geometry>
+        <mesh>
+          <uri>package://mybot_description/meshes/stl/wheel_rear_left.stl</uri>
+          <scale>0.00100 0.00100 0.00100</scale>
+        </mesh>
+      </geometry>
+    </visual>
+  </link>
+</model>
+</sdf>

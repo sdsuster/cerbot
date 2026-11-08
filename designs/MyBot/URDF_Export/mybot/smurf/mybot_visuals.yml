@@ -1,0 +1,445 @@
+{
+  "visuals": [
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "../meshes/stl/chassis.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.000800000037997961,
+                    0.0010000000474974513,
+                    0.0010000000474974513
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.000800000037997961,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ],
+        "unique_name": "chassis"
+      },
+      "name": "chassis",
+      "origin": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          -1.5707963705062804,
+          2.220446049250313e-16,
+          0.0
+        ]
+      },
+      "original_name": "chassis"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "../meshes/stl/camera_base.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.009999996051192284,
+                    0.009999996051192284,
+                    0.009999996051192284
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.009999996051192284,
+          0.009999996051192284,
+          0.009999996051192284
+        ],
+        "unique_name": "camera_base"
+      },
+      "name": "camera_base",
+      "origin": {
+        "position": [
+          4.637707615333451e-16,
+          0.049320656806230545,
+          0.04729996249079704
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          4.371137718450768e-08,
+          -7.549787728322599e-08,
+          1.570796012878471
+        ]
+      },
+      "original_name": "camera_base"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "../meshes/stl/servo.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.009999995119869709,
+                    0.009999995119869709,
+                    0.009999995119869709
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.009999995119869709,
+          0.009999995119869709,
+          0.009999995119869709
+        ],
+        "unique_name": "servo"
+      },
+      "name": "servo_1",
+      "origin": {
+        "position": [
+          3.890406219397846e-09,
+          0.08195572346448898,
+          0.13055691123008728
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          -5.329070518200751e-15,
+          5.329070518200751e-15,
+          1.5707954168323328
+        ]
+      },
+      "original_name": "servo_1"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "../meshes/stl/servo.001.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.009999994188547134,
+                    0.009999994188547134,
+                    0.009999994188547134
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.009999994188547134,
+          0.009999994188547134,
+          0.009999994188547134
+        ],
+        "unique_name": "servo.001"
+      },
+      "name": "servo_2",
+      "origin": {
+        "position": [
+          0.0012945928610861301,
+          0.022699978202581406,
+          0.019442975521087646
+        ],
+        "relative_to": "servo_1_link",
+        "rotation": [
+          -2.6871768454839026e-07,
+          -4.773959005888173e-14,
+          2.842171244795888e-14
+        ]
+      },
+      "original_name": "servo_2"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "../meshes/stl/camera_bracket.001.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.000999999581836164,
+                    0.0009999999310821295,
+                    0.000999999581836164
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.000999999581836164,
+          0.0009999999310821295,
+          0.000999999581836164
+        ],
+        "unique_name": "camera_bracket.001"
+      },
+      "name": "camera_bracket",
+      "origin": {
+        "position": [
+          -0.0013169868616387248,
+          -8.294368569750077e-08,
+          2.4182550406592895e-10
+        ],
+        "relative_to": "camera_bracket_link",
+        "rotation": [
+          -1.5707964970166575,
+          -1.6765999188983471e-07,
+          -2.3561942094845603
+        ]
+      },
+      "original_name": "camera_bracket"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "../meshes/stl/wheel_front_left.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.0010000000474974513,
+                    0.0010000000474974513,
+                    0.0010000000474974513
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ],
+        "unique_name": "wheel_front_left"
+      },
+      "name": "wheel_front_left",
+      "origin": {
+        "position": [
+          -5.587935447692871e-09,
+          -1.4901161193847656e-08,
+          0.0
+        ],
+        "relative_to": "wheel_front_left_link",
+        "rotation": [
+          1.343588138524863e-07,
+          -2.842170943040401e-14,
+          -1.9058241313221758e-21
+        ]
+      },
+      "original_name": "wheel_front_left"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "../meshes/stl/wheel_front_right.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.0010000000474974513,
+                    0.0010000000474974513,
+                    0.0010000000474974513
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ],
+        "unique_name": "wheel_front_right"
+      },
+      "name": "wheel_front_right",
+      "origin": {
+        "position": [
+          -1.862645149230957e-09,
+          7.450580596923828e-09,
+          7.450580596923828e-09
+        ],
+        "relative_to": "wheel_front_right_link",
+        "rotation": [
+          -1.5099580252808664e-07,
+          -2.702050778680132e-07,
+          -3.1415926535897523
+        ]
+      },
+      "original_name": "wheel_front_right"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "../meshes/stl/wheel_rear_left.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.0010000000474974513,
+                    0.0010000000474974513,
+                    0.0010000000474974513
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ],
+        "unique_name": "wheel_rear_left"
+      },
+      "name": "wheel_rear_left",
+      "origin": {
+        "position": [
+          -3.725290298461914e-09,
+          -2.2351741790771484e-08,
+          2.2351741790771484e-08
+        ],
+        "relative_to": "wheel_rear_left_link",
+        "rotation": [
+          -1.1152545407586808e-21,
+          -5.684341886080802e-14,
+          7.105429051666896e-15
+        ]
+      },
+      "original_name": "wheel_rear_left"
+    },
+    {
+      "geometry": {
+        "exported": {
+          "stl": {
+            "export_operation": "blender_export",
+            "filepath": "../meshes/stl/wheel_rear_left.001.stl",
+            "operations": [
+              {
+                "scale": [
+                  [
+                    0.0010000000474974513,
+                    0.0010000000474974513,
+                    0.0010000000474974513
+                  ]
+                ]
+              },
+              "_initiated_in_blender"
+            ]
+          }
+        },
+        "geometry_type": "mesh",
+        "imported": "input file not known",
+        "mesh_orientation": {
+          "forward": "Y",
+          "up": "Z"
+        },
+        "scale": [
+          0.0010000000474974513,
+          0.0010000000474974513,
+          0.0010000000474974513
+        ],
+        "unique_name": "wheel_rear_left.001"
+      },
+      "name": "wheel_rear_right",
+      "origin": {
+        "position": [
+          -1.862645149230957e-09,
+          2.2351741790771484e-08,
+          2.9802322387695312e-08
+        ],
+        "relative_to": "wheel_rear_right_link",
+        "rotation": [
+          -6.357305437632019e-08,
+          5.684341886080802e-14,
+          -8.582826035850215e-21
+        ]
+      },
+      "original_name": "wheel_rear_right"
+    }
+  ]
+}
