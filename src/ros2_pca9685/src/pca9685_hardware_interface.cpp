@@ -1,4 +1,6 @@
 #include "ros2_pca9685/pca9685_hardware_interface.hpp"
+#include "ros2_pca9685/mock_pca9685.hpp"
+#include "ros2_pca9685/pca9685.h"
 
 #include <cmath>
 
@@ -26,22 +28,40 @@ PCA9685Hardware::on_init(const hardware_interface::HardwareComponentInterfacePar
     pca9685_osc_ = 25000000;
     min_offset_ms_ = 0.5;
     max_offset_ms_ = 2.5;
+    bool use_mock = (info_.hardware_parameters["use_mock_hardware"] == "true");
 
-    pca9685_dev_ = std::make_unique<Pca9685>(
-        "/dev/i2c-1",
-        0x40,
-        0x00
-    );
+    if(use_mock) {
 
+        pca9685_dev_ = std::make_unique<testing::NiceMock<MockPca9685>>();
+
+    }else {
+
+        pca9685_dev_ = std::make_unique<Pca9685>(
+            "/dev/i2c-1",
+            0x40,
+            0x00
+        );
+
+    }
     return hardware_interface::CallbackReturn::SUCCESS;
 }
 
 hardware_interface::CallbackReturn PCA9685Hardware::on_activate(const rclcpp_lifecycle::State &)
 {
+
+    RCLCPP_INFO(
+        this->get_logger(),
+        "aaaaaa----------------------:"
+    );
     pca9685_dev_->Pca9685_SetPrescale(
         servo_freq_,
         pca9685_osc_);
 
+
+    RCLCPP_INFO(
+        this->get_logger(),
+        "aaaaaa----------------------:"
+    );
     pca9685_dev_->Pca9685_PwrMode(
         Pca9685::PCA9685_MODE_NORMAL);
 

@@ -9,7 +9,7 @@
 
 #include "rclcpp/macros.hpp"
 
-#include "ros2_pca9685/pca9685.h"
+#include "ros2_pca9685/pca9685_interface.hpp"
 
 namespace ros2_pca9685
 {
@@ -45,7 +45,7 @@ public:
 
 private:
 
-    std::unique_ptr<Pca9685> pca9685_dev_;
+    std::unique_ptr<IPca9685> pca9685_dev_;
 
     std::vector<double> hw_commands_;
     std::vector<double> hw_states_;

@@ -50,7 +50,7 @@ namespace mybot_hardware{
             set_command(name, 0.0);
         }
 
-        servo = std::make_unique<mybot_driver::Servo>(15);
+        servo = std::make_unique<mybot_driver::Servo>(steering_channel);
 
         RCLCPP_INFO(get_logger(), "Successfully configured!");
 
@@ -117,7 +117,7 @@ namespace mybot_hardware{
         std::uniform_real_distribution<double> dist(90.0, 130.0);
 
         double random_value = dist(gen);
-        servo->set_angle(random_value);
+        // servo->set_angle(random_value);
         return hardware_interface::return_type::OK;
     }
 }

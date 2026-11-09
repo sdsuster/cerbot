@@ -1,0 +1,53 @@
+
+FROM ros:jazzy-ros-base
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+
+# ROS 2 and system dependencies
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    python3-venv \
+    python3-opencv \
+    wget \
+    libgles2 \
+    libegl1 \
+    ros-jazzy-cv-bridge \
+    ros-jazzy-vision-msgs \
+    && rm -rf /var/lib/apt/lists/*
+
+# Python environment
+RUN python3 -m venv --system-site-packages /opt/perception-venv
+
+ENV PATH="/opt/perception-venv/bin:${PATH}"
+
+RUN pip install --no-cache-dir --upgrade pip
+
+RUN pip install --no-cache-dir mediapipe numpy==1.26.4
+
+# MediaPipe model
+RUN mkdir -p /opt/models
+
+RUN wget -q -O /opt/models/hand_landmarker.task \
+    https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+
+ENV HAND_LANDMARKER_MODEL=/opt/models/hand_landmarker.task
+
+ENV ROS_DOMAIN_ID=0
+ENV ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
+
+# Create ROS 2 workspace
+WORKDIR /ros2_ws
+
+# Copy ROS 2 package
+COPY ./src/mybot_perception ./src/mybot_perception
+
+# Build and install package
+RUN . /opt/ros/jazzy/setup.sh && \
+    colcon build --packages-select mybot_perception
+
+# Source workspace automatically
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["/bin/bash", "-c", "source /opt/ros/jazzy/setup.bash && source /ros2_ws/install/setup.bash && source /opt/perception-venv/bin/activate && exec python3 -m mybot_perception.hand_perception_node"]

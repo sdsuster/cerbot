@@ -34,12 +34,13 @@
 #define PCA9685_H
 
 #include "ros2_pca9685/pca9685_hal.h"
+#include "ros2_pca9685/pca9685_interface.hpp"
 
 #include <string>
 #include <memory>
 #include <cstdint>
 
-class Pca9685 {
+class Pca9685 : public IPca9685{
 public:
     explicit Pca9685(const std::string &device = "/dev/i2c-1", int i2c_address = I2C_ADDRESS_PCA9685, int i2c_gen_address = I2C_GEN_CALL_ADDRESS_PCA9685);
 
@@ -55,10 +56,6 @@ public:
         PCA9685_AUTOINCR_ON  = 0x01,
     } pca9685_AutoIncr_t;
 
-    typedef enum{
-        PCA9685_MODE_NORMAL = 0x00,
-        PCA9685_MODE_SLEEP  = 0x01,
-    } Pca9685_PwrMode_t;
 
     typedef enum{
         PCA9685_ADDR_NORESPOND = 0x00,
