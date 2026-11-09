@@ -50,7 +50,7 @@ namespace mybot_hardware{
     private:
         std::vector<JoinData> joints;
         int steering_channel = 0;
-        mybot_driver::Servo servo = mybot_driver::Servo(15);
+        std::unique_ptr<mybot_driver::Servo> servo;
     };
 
     

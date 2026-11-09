@@ -1,6 +1,6 @@
 #include "mybot_hardware/driving_hardware_interface.hpp"
 #include "pluginlib/class_list_macros.hpp"
-
+#include <random>
 namespace mybot_hardware{
     DrivingHardwareInterface::DrivingHardwareInterface(){
 
@@ -49,6 +49,8 @@ namespace mybot_hardware{
         {
             set_command(name, 0.0);
         }
+
+        servo = std::make_unique<mybot_driver::Servo>(15);
 
         RCLCPP_INFO(get_logger(), "Successfully configured!");
 
@@ -109,8 +111,13 @@ namespace mybot_hardware{
         //     << "\t" << get_command(name) << " for joint '" << name << "'";
         //     break;
         // }
-        // RCLCPP_INFO_THROTTLE(get_logger(), *get_clock(), 500, "%s", ss.str().c_str());
-        servo.set_angle(130);
+        // RCLCPP_INFO_THROTTLE(get_logger(), "Write angle 130");
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_real_distribution<double> dist(90.0, 130.0);
+
+        double random_value = dist(gen);
+        servo->set_angle(random_value);
         return hardware_interface::return_type::OK;
     }
 }

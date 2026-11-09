@@ -6,6 +6,7 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
 endif()
 
 find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
 find_package(ros2_pca9685 REQUIRED)
 
 add_library(mybot_driver SHARED
@@ -21,6 +22,23 @@ target_include_directories(mybot_driver PUBLIC
 ament_target_dependencies(mybot_driver
   ros2_pca9685
 )
+target_link_libraries(mybot_driver
+  ${ros2_pca9685_LIBRARIES}
+)
+add_executable(servo_test src/servo_test.cpp)
+
+ament_target_dependencies(servo_test
+  rclcpp
+)
+target_link_libraries(servo_test
+  mybot_driver
+)
+
+install(TARGETS
+  servo_test
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 
 install(
   TARGETS mybot_driver
@@ -33,6 +51,8 @@ install(
 )
 
 ament_export_include_directories(include)
+ament_export_libraries(mybot_driver)
+ament_export_dependencies(ros2_pca9685)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
