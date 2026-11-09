@@ -1,0 +1,5 @@
+# Default initial positions for mybot's ros2_control fake system
+
+initial_positions:
+  camera_bracket_link_joint: 0
+  servo_1_link_joint: 0

@@ -1,14 +1,21 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <xacro:macro name="mybot_ros2_control" params="name">
+  <xacro:macro name="mybot_ros2_control" params="name use_mock_hardware">
 
     <ros2_control name="${name}" type="system">
       <hardware>
-        <plugin>mybot_hardware/DrivingHardwareInterface</plugin>
-        <param name="steering_channel">15</param>
-        <param name="steering_min">90</param>
-        <param name="steering_max">150</param>
+        <xacro:if value="$(arg use_mock_hardware)">
+            <plugin>mock_components/GenericSystem</plugin>
+        </xacro:if>
+
+        <xacro:unless value="$(arg use_mock_hardware)">
+            <plugin>mybot_hardware/DrivingHardwareInterface</plugin>
+
+            <param name="steering_channel">15</param>
+            <param name="steering_min">90</param>
+            <param name="steering_max">150</param>
+        </xacro:unless>
 
       </hardware>
 

@@ -1,0 +1,224 @@
+{
+  "joints": [
+    {
+      "child": "chassis_link",
+      "constraint_axes": [],
+      "cut_joint": false,
+      "joint_dependencies": [],
+      "joint_type": "fixed",
+      "name": "chassis_link_joint",
+      "origin": {
+        "position": [
+          -4.14969299075701e-18,
+          -0.01868855208158493,
+          1.4109464707701136e-09
+        ],
+        "relative_to": "base_link",
+        "rotation": [
+          -7.549792258032535e-08,
+          -2.220446049250313e-16,
+          -2.220445916901415e-16
+        ]
+      },
+      "parent": "base_link"
+    },
+    {
+      "child": "servo_1_link",
+      "constraint_axes": [],
+      "cut_joint": false,
+      "joint_dependencies": [],
+      "joint_type": "revolute",
+      "name": "servo_1_link_joint",
+      "origin": {
+        "position": [
+          3.890406219397846e-09,
+          0.08195572346448898,
+          0.12397032976150513
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          -5.329070518200751e-15,
+          5.329070518200751e-15,
+          1.5707960128784442
+        ]
+      },
+      "parent": "chassis_link"
+    },
+    {
+      "child": "camera_bracket_link",
+      "constraint_axes": [],
+      "cut_joint": false,
+      "joint_dependencies": [],
+      "joint_type": "revolute",
+      "name": "camera_bracket_link_joint",
+      "origin": {
+        "position": [
+          0.002865344285964966,
+          2.163229595453231e-10,
+          0.019443035125732422
+        ],
+        "relative_to": "servo_1_link",
+        "rotation": [
+          1.5707965421310524,
+          -1.396263427554558,
+          -3.1415926466042983
+        ]
+      },
+      "parent": "servo_1_link"
+    },
+    {
+      "child": "camera_bracket_collision_link",
+      "constraint_axes": [],
+      "cut_joint": false,
+      "joint_dependencies": [],
+      "joint_type": "fixed",
+      "name": "camera_bracket_collision_link_joint",
+      "origin": {
+        "position": [
+          -0.06320329755544662,
+          0.05908597260713577,
+          2.463692544552032e-05
+        ],
+        "relative_to": "camera_bracket_link",
+        "rotation": [
+          -1.5707962679048186,
+          -1.6139437186701855e-07,
+          1.1843951946069449
+        ]
+      },
+      "parent": "camera_bracket_link"
+    },
+    {
+      "child": "steer_front_left",
+      "constraint_axes": [],
+      "cut_joint": false,
+      "joint_dependencies": [],
+      "joint_type": "revolute",
+      "name": "steer_front_left_joint",
+      "origin": {
+        "position": [
+          -0.054999981075525284,
+          0.06307097524404526,
+          -0.025999994948506355
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          -1.6940658945086007e-21,
+          0.0,
+          -9.4039548065783e-38
+        ]
+      },
+      "parent": "chassis_link"
+    },
+    {
+      "child": "wheel_front_left_link",
+      "constraint_axes": [],
+      "cut_joint": false,
+      "joint_dependencies": [],
+      "joint_type": "continuous",
+      "name": "wheel_front_left_link_joint",
+      "origin": {
+        "position": [
+          -0.019999992102384567,
+          -7.450580596923828e-09,
+          0.00022772885859012604
+        ],
+        "relative_to": "steer_front_left",
+        "rotation": [
+          -1.3435881904716348e-07,
+          -1.5707960128784726,
+          5.194677266469399e-15
+        ]
+      },
+      "parent": "steer_front_left"
+    },
+    {
+      "child": "steer_front_right",
+      "constraint_axes": [],
+      "cut_joint": false,
+      "joint_dependencies": [],
+      "joint_type": "revolute",
+      "name": "steer_front_right_joint",
+      "origin": {
+        "position": [
+          0.054999981075525284,
+          0.06307097524404526,
+          -0.025999994948506355
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          -1.6940658945086007e-21,
+          0.0,
+          -9.4039548065783e-38
+        ]
+      },
+      "parent": "chassis_link"
+    },
+    {
+      "child": "wheel_front_right_link",
+      "constraint_axes": [],
+      "cut_joint": false,
+      "joint_dependencies": [],
+      "joint_type": "continuous",
+      "name": "wheel_front_right_link_joint",
+      "origin": {
+        "position": [
+          0.020460065454244614,
+          4.842877388000488e-07,
+          0.00022772885859012604
+        ],
+        "relative_to": "steer_front_right",
+        "rotation": [
+          3.141592502593997,
+          -1.5707960128784726,
+          7.993605777301127e-15
+        ]
+      },
+      "parent": "steer_front_right"
+    },
+    {
+      "child": "wheel_rear_left_link",
+      "constraint_axes": [],
+      "cut_joint": false,
+      "joint_dependencies": [],
+      "joint_type": "continuous",
+      "name": "wheel_rear_left_link_joint",
+      "origin": {
+        "position": [
+          -0.07599996775388718,
+          -0.08249462395906448,
+          -0.02577226050198078
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          1.748455314902867e-07,
+          -1.5707960128784726,
+          -6.765042786998337e-15
+        ]
+      },
+      "parent": "chassis_link"
+    },
+    {
+      "child": "wheel_rear_right_link",
+      "constraint_axes": [],
+      "cut_joint": false,
+      "joint_dependencies": [],
+      "joint_type": "continuous",
+      "name": "wheel_rear_right_link_joint",
+      "origin": {
+        "position": [
+          0.07599996775388718,
+          -0.08249462395906448,
+          -0.02577226236462593
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          -3.1415920257568573,
+          -1.5707960128784726,
+          1.0658141036401503e-14
+        ]
+      },
+      "parent": "chassis_link"
+    }
+  ]
+}

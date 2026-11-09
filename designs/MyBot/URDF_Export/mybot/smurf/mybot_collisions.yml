@@ -1,0 +1,252 @@
+{
+  "collisions": [
+    {
+      "geometry": {
+        "geometry_type": "box",
+        "size": [
+          0.11254572868347168,
+          0.26126688718795776,
+          0.09244828671216965
+        ]
+      },
+      "link": "chassis_link",
+      "name": "chassis_collision",
+      "origin": {
+        "position": [
+          3.6730834835907444e-05,
+          6.563978240592405e-05,
+          0.0001608690363354981
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          0.0,
+          0.0,
+          -1.4105935572983764e-37
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "box",
+        "size": [
+          0.08974555134773254,
+          0.08974555134773254,
+          0.033903881907463074
+        ]
+      },
+      "link": "chassis_link",
+      "name": "camera_base_collision",
+      "origin": {
+        "position": [
+          1.0850815215235343e-06,
+          0.04932698979973793,
+          0.06448311358690262
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          4.371137718450768e-08,
+          -7.549785929761299e-08,
+          1.570796012878471
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "box",
+        "size": [
+          0.05395584553480148,
+          0.019800307229161263,
+          0.048510752618312836
+        ]
+      },
+      "link": "chassis_link",
+      "name": "servo_1_collision",
+      "origin": {
+        "position": [
+          3.586475783023957e-09,
+          0.07230044156312943,
+          0.1050858348608017
+        ],
+        "relative_to": "chassis_link",
+        "rotation": [
+          -5.329070518200751e-15,
+          5.551115123125783e-15,
+          1.5707960128784726
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "box",
+        "size": [
+          0.054877519607543945,
+          0.0493394173681736,
+          0.020138537511229515
+        ]
+      },
+      "link": "servo_1_link",
+      "name": "servo_2_collision",
+      "origin": {
+        "position": [
+          -0.008599741384387016,
+          -0.0003798471298068762,
+          0.019453346729278564
+        ],
+        "relative_to": "servo_1_link",
+        "rotation": [
+          -4.235164736271502e-22,
+          0.0,
+          5.684341886080802e-14
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "box",
+        "size": [
+          0.025048524141311646,
+          0.05610870197415352,
+          0.06262131035327911
+        ]
+      },
+      "link": "camera_bracket_link",
+      "name": "camera_bracket_collision",
+      "origin": {
+        "position": [
+          -0.015830695629119873,
+          0.014920747838914394,
+          2.4630320694996044e-05
+        ],
+        "relative_to": "camera_bracket_link",
+        "rotation": [
+          -1.5707963635328321,
+          -2.4259412145788417e-07,
+          0.7853985530878849
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "box",
+        "size": [
+          0.03299867361783981,
+          0.07391704618930817,
+          0.08249668031930923
+        ]
+      },
+      "link": "camera_bracket_link",
+      "name": "camera_collision",
+      "origin": {
+        "position": [
+          -0.0677856057882309,
+          0.06029878556728363,
+          2.4637234673718922e-05
+        ],
+        "relative_to": "camera_bracket_link",
+        "rotation": [
+          -1.5707965713692955,
+          -2.4940611176305083e-07,
+          1.1137027041206837
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "cylinder",
+        "length": 0.03022225946187973,
+        "radius": 0.032739028334617615
+      },
+      "link": "wheel_front_left_link",
+      "name": "wheel_front_left_collision",
+      "origin": {
+        "position": [
+          3.166496753692627e-08,
+          -5.21540641784668e-08,
+          -2.2351741790771484e-08
+        ],
+        "relative_to": "wheel_front_left_link",
+        "rotation": [
+          1.4210854715202004e-14,
+          -2.842170943040401e-14,
+          -2.0194839173657902e-28
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "cylinder",
+        "length": 0.03022225946187973,
+        "radius": 0.032739028334617615
+      },
+      "link": "wheel_front_right_link",
+      "name": "wheel_front_right_collision",
+      "origin": {
+        "position": [
+          3.3527612686157227e-08,
+          -2.9802322387695312e-08,
+          -1.4901161193847656e-08
+        ],
+        "relative_to": "wheel_front_right_link",
+        "rotation": [
+          -3.1415925025939906,
+          0.0,
+          0.0
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "cylinder",
+        "length": 0.030222266912460327,
+        "radius": 0.03273903951048851
+      },
+      "link": "wheel_rear_left_link",
+      "name": "wheel_rear_left_collision",
+      "origin": {
+        "position": [
+          3.166496753692627e-08,
+          -4.470348358154297e-08,
+          -7.450580596923828e-09
+        ],
+        "relative_to": "wheel_rear_left_link",
+        "rotation": [
+          -2.8421710277437157e-14,
+          -5.684341886080802e-14,
+          7.105455309689069e-15
+        ]
+      },
+      "primitives": []
+    },
+    {
+      "geometry": {
+        "geometry_type": "cylinder",
+        "length": 0.030222266912460327,
+        "radius": 0.03273903951048851
+      },
+      "link": "wheel_rear_right_link",
+      "name": "wheel_rear_right_collision",
+      "origin": {
+        "position": [
+          3.5390257835388184e-08,
+          -2.9802322387695312e-08,
+          -7.450580596923828e-09
+        ],
+        "relative_to": "wheel_rear_right_link",
+        "rotation": [
+          -1.1368683772161603e-13,
+          5.684341886080802e-14,
+          6.776260346860135e-21
+        ]
+      },
+      "primitives": []
+    }
+  ]
+}

@@ -1,12 +1,15 @@
 controller_manager:
   ros__parameters:
-    update_rate: 2  # Hz
+    update_rate: 50   # Hz
 
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
     ackermann_steering_controller:
       type: ackermann_steering_controller/AckermannSteeringController
+    camera_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
 ackermann_steering_controller:
   ros__parameters:
 
@@ -36,3 +39,17 @@ ackermann_steering_controller:
 
     twist_covariance_diagonal: [0.0, 7.0, 14.0, 21.0, 28.0, 35.0]
     pose_covariance_diagonal: [0.0, 7.0, 14.0, 21.0, 28.0, 35.0]
+
+camera_arm_controller:
+  ros__parameters:
+    joints:
+      - servo_1_link_joint
+      - camera_bracket_link_joint
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+
+    allow_nonzero_velocity_at_trajectory_end: true

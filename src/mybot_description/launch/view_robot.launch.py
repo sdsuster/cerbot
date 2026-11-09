@@ -1,35 +1,84 @@
+
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.actions import DeclareLaunchArgument
+from launch.conditions import IfCondition
+from launch.substitutions import (
+    Command,
+    LaunchConfiguration,
+    PathJoinSubstitution,
+)
+from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-    ld = LaunchDescription()
 
-    urdf_tutorial_path = FindPackageShare('mybot_description')
-    default_model_path = PathJoinSubstitution(['urdf', 'mybot.urdf'])
-    # default_rviz_config_path = PathJoinSubstitution([urdf_tutorial_path, 'rviz', 'urdf.rviz'])
+    description_package = LaunchConfiguration("description_package")
+    description_file = LaunchConfiguration("description_file")
 
-    # These parameters are maintained for backwards compatibility
-    gui_arg = DeclareLaunchArgument(name='gui', default_value='true', choices=['true', 'false'],
-                                    description='Flag to enable joint_state_publisher_gui')
-    ld.add_action(gui_arg)
-    # rviz_arg = DeclareLaunchArgument(name='rvizconfig', default_value=default_rviz_config_path,
-    #                                  description='Absolute path to rviz config file')
-    # ld.add_action(rviz_arg)
+    robot_description = Command([
+        "xacro ",
+        PathJoinSubstitution([
+            FindPackageShare(description_package),
+            "urdf",
+            description_file
+        ])
+    ])
 
-    # This parameter has changed its meaning slightly from previous versions
-    ld.add_action(DeclareLaunchArgument(name='model', default_value=default_model_path,
-                                        description='Path to robot urdf file relative to urdf_tutorial package'))
+    return LaunchDescription([
 
-    ld.add_action(IncludeLaunchDescription(
-        PathJoinSubstitution([FindPackageShare('urdf_launch'), 'launch', 'display.launch.py']),
-        launch_arguments={
-            'urdf_package': 'mybot_description',
-            'urdf_package_path': LaunchConfiguration('model'),
-            # 'rviz_config': LaunchConfiguration('rvizconfig'),
-            'jsp_gui': LaunchConfiguration('gui')}.items()
-    ))
+        DeclareLaunchArgument(
+            "description_package",
+            default_value="mybot_description",
+            description="Robot description package"
+        ),
 
-    return ld
+        DeclareLaunchArgument(
+            "description_file",
+            default_value="mybot.urdf.xacro",
+            description="Robot Xacro file"
+        ),
+
+        DeclareLaunchArgument(
+            "gui",
+            default_value="true",
+            description="Launch RViz and joint state publisher GUI"
+        ),
+
+        # Publish robot description and TF
+        Node(
+            package="robot_state_publisher",
+            executable="robot_state_publisher",
+            name="robot_state_publisher",
+            output="screen",
+            parameters=[{
+                "robot_description": robot_description
+            }]
+        ),
+
+        # Publish joint states for movable joints
+        Node(
+            package="joint_state_publisher_gui",
+            executable="joint_state_publisher_gui",
+            name="joint_state_publisher_gui",
+            output="screen",
+            condition=IfCondition(LaunchConfiguration("gui"))
+        ),
+
+        # Launch RViz
+        Node(
+            package="rviz2",
+            executable="rviz2",
+            name="rviz2",
+            output="screen",
+            arguments=[
+                "-d",
+                PathJoinSubstitution([
+                    FindPackageShare(description_package),
+                    "rviz",
+                    "urdf.rviz"
+                ])
+            ],
+            condition=IfCondition(LaunchConfiguration("gui"))
+        ),
+    ])

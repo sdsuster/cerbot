@@ -1,0 +1,33 @@
+{
+  "sensors": [
+    {
+      "always_on": true,
+      "depth_image": false,
+      "enable_metrics": false,
+      "frame_offset": 1,
+      "height": 480,
+      "hud_height": 240,
+      "hud_width": 84,
+      "link": "camera_bracket_collision_link",
+      "name": "camera_sensor",
+      "opening_height": 90.0,
+      "opening_width": 90.0,
+      "orientation_offset": {
+        "w": 0.9999999999999998,
+        "x": 1.5367359848854816e-08,
+        "y": -1.537766090985463e-08,
+        "z": -3.367761228697622e-15
+      },
+      "position_offset": {
+        "x": -8.460686373723547e-09,
+        "y": 2.522956453129832e-12,
+        "z": -8.777166549123194e-09
+      },
+      "show_cam": true,
+      "topic": "",
+      "type": "CameraSensor",
+      "visualize": false,
+      "width": 640
+    }
+  ]
+}
