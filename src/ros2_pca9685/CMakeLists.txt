@@ -55,12 +55,6 @@ add_library(
   src/pca9685_hardware_interface.cpp
 )
 
-find_package(GTest REQUIRED)
-
-target_link_libraries(pca9685_hardware_interface
-    GTest::gmock
-)
-
 ament_target_dependencies(
   pca9685_hardware_interface
   rclcpp
@@ -71,6 +65,12 @@ ament_target_dependencies(
 target_link_libraries(
   pca9685_hardware_interface
   i2c
+)
+
+find_package(GTest REQUIRED)
+
+target_link_libraries(pca9685_hardware_interface
+    GTest::gmock
 )
 
 pluginlib_export_plugin_description_file(

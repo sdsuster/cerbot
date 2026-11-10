@@ -10,6 +10,7 @@
 #include "rclcpp/macros.hpp"
 
 #include "ros2_pca9685/pca9685_interface.hpp"
+#include "ros2_pca9685/servo.hpp"
 
 namespace ros2_pca9685
 {
@@ -49,6 +50,8 @@ private:
 
     std::vector<double> hw_commands_;
     std::vector<double> hw_states_;
+
+    std::vector<Servo> servos;
 
     double servo_freq_;
     double pca9685_osc_;

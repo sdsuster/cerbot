@@ -1,7 +1,7 @@
 #include "ros2_pca9685/pca9685_hardware_interface.hpp"
 #include "ros2_pca9685/mock_pca9685.hpp"
 #include "ros2_pca9685/pca9685.h"
-
+#include "ros2_pca9685/servo.hpp"
 #include <cmath>
 
 #include "pluginlib/class_list_macros.hpp"
@@ -26,8 +26,8 @@ PCA9685Hardware::on_init(const hardware_interface::HardwareComponentInterfacePar
 
     servo_freq_ = 50;
     pca9685_osc_ = 25000000;
-    min_offset_ms_ = 0.5;
-    max_offset_ms_ = 2.5;
+    // min_offset_ms_ = 0.5;
+    // max_offset_ms_ = 2.5;
     bool use_mock = (info_.hardware_parameters["use_mock_hardware"] == "true");
 
     if(use_mock) {
@@ -43,25 +43,45 @@ PCA9685Hardware::on_init(const hardware_interface::HardwareComponentInterfacePar
         );
 
     }
+
+    for(auto& joint: info_.joints) {
+        ServoConfig config;
+        if (auto it = joint.parameters.find("channel"); it != joint.parameters.end())
+            config.channel = std::stoi(it->second);
+
+        if (auto it = joint.parameters.find("min_angle"); it != joint.parameters.end())
+            config.min_angle = std::stof(it->second);
+
+        if (auto it = joint.parameters.find("max_angle"); it != joint.parameters.end())
+            config.max_angle = std::stof(it->second);
+
+        if (auto it = joint.parameters.find("offset_min"); it != joint.parameters.end())
+            config.offset_min = std::stof(it->second);
+
+        if (auto it = joint.parameters.find("offset_max"); it != joint.parameters.end())
+            config.offset_max = std::stof(it->second);
+
+        if (auto it = joint.parameters.find("min_us"); it != joint.parameters.end())
+            config.min_us = std::stof(it->second);
+
+        if (auto it = joint.parameters.find("max_us"); it != joint.parameters.end())
+            config.max_us = std::stof(it->second);
+
+        if (auto it = joint.parameters.find("PWM_PERIOD_US"); it != joint.parameters.end())
+            config.PWM_PERIOD_US = std::stof(it->second);
+
+        servos.push_back(Servo(*pca9685_dev_, config));
+
+    }
     return hardware_interface::CallbackReturn::SUCCESS;
 }
 
 hardware_interface::CallbackReturn PCA9685Hardware::on_activate(const rclcpp_lifecycle::State &)
 {
-
-    RCLCPP_INFO(
-        this->get_logger(),
-        "aaaaaa----------------------:"
-    );
     pca9685_dev_->Pca9685_SetPrescale(
         servo_freq_,
         pca9685_osc_);
 
-
-    RCLCPP_INFO(
-        this->get_logger(),
-        "aaaaaa----------------------:"
-    );
     pca9685_dev_->Pca9685_PwrMode(
         Pca9685::PCA9685_MODE_NORMAL);
 
@@ -118,21 +138,7 @@ hardware_interface::return_type PCA9685Hardware::write(
 {
     for (size_t i = 0; i < hw_commands_.size(); i++)
     {
-        double angle_deg =
-            hw_commands_[i] * 180.0 / M_PI;
-
-        double pulse_ms =
-            ((angle_deg / 180.0) *
-            (2.0 + max_offset_ms_ - (1.0 + min_offset_ms_)))
-            + (1.0 + min_offset_ms_);
-
-        double period_ms =
-            1000.0 / servo_freq_;
-
-        double duty =
-            (pulse_ms / period_ms) * 100.0;
-
-        pca9685_dev_->Pca9685_LedPwmSet(i, duty);
+        servos[i].set_angle(hw_commands_[i]);
     }
 
     return hardware_interface::return_type::OK;
