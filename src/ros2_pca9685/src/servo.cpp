@@ -1,7 +1,7 @@
 #include "ros2_pca9685/servo.hpp"
 #include <algorithm>
 
-namespace mybot_driver{
+namespace ros2_pca9685{
 
     double Servo::degreeToDutyCycle(float degree)
     {
@@ -30,6 +30,6 @@ namespace mybot_driver{
         if (angle == degree)
             return;
         angle = degree;
-        pca9685_dev_->Pca9685_LedPwmSet(config.channel, degreeToDutyCycle(degree));
+        pca9685_dev_.Pca9685_LedPwmSet(config.channel, degreeToDutyCycle(degree));
     }
 }

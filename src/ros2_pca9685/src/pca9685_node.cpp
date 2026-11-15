@@ -55,13 +55,30 @@ void Pca9685Node::ServiceCallback(const ros2_pca9685::srv::SetPwm::Request::Shar
     RCLCPP_INFO_STREAM(get_logger(), "Actuate servo at channel number " << static_cast<int>(request->channel_num) << " to " << static_cast<double>(request->target_position) << " degrees angle position" << std::endl);
 
     /* Calculate duty cycle based on degree value */
-    double duty_cycle {0.0};
+    double pulse_ms =
+    ((request->target_position / 180.0)
+    * (max_ms_ - min_ms_)) + min_ms_;
 
-    duty_cycle = ((request->target_position / 180.0) * (max_ms_ - min_ms_)) + min_ms_;  /* Converting 0 to 180 deg to 1ms to 2 ms */
-    duty_cycle = (duty_cycle/(1000.0 / servo_freq_)) * 100.0; /* Converting to duty cycle */
+    double pulse_us = pulse_ms * 1000.0;
 
-    pca9685_dev_->Pca9685_LedPwmSet(request->channel_num, duty_cycle);
+    double duty_cycle =
+        (pulse_ms / (1000.0 / servo_freq_)) * 100.0;
 
+    RCLCPP_INFO(
+        get_logger(),
+        "Channel: %d | Position: %.2f deg | "
+        "Pulse width: %.3f ms (%.1f us) | Duty cycle: %.3f%%",
+        request->channel_num,
+        request->target_position,
+        pulse_ms,
+        pulse_us,
+        duty_cycle
+    );
+
+    pca9685_dev_->Pca9685_LedPwmSet(
+        request->channel_num,
+        duty_cycle
+    );
     response->is_success = true;
     response->response = "Servo actuation completed";
 }

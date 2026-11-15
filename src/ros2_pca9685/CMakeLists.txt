@@ -53,6 +53,7 @@ add_library(
   src/pca9685.cpp
   src/pca9685_hal.cpp
   src/pca9685_hardware_interface.cpp
+  src/servo.cpp
 )
 
 ament_target_dependencies(

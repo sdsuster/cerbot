@@ -112,6 +112,7 @@ def generate_launch_description():
                 name="controller_spawner_remap",
                 arguments=[
                     "joint_state_broadcaster",
+                    "camera_arm_controller",
                     "ackermann_steering_controller",
                     "--param-file",
                     PathSubstitution(FindPackageShare("mybot_description"))
@@ -128,6 +129,7 @@ def generate_launch_description():
                 name="controller_spawner",
                 arguments=[
                     "joint_state_broadcaster",
+                    "camera_arm_controller",
                     "ackermann_steering_controller",
                     "--param-file",
                     PathSubstitution(FindPackageShare("mybot_description"))

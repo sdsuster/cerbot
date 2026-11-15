@@ -10,11 +10,7 @@
         </xacro:if>
 
         <xacro:unless value="$(arg use_mock_hardware)">
-            <plugin>mybot_hardware/DrivingHardwareInterface</plugin>
-
-            <param name="steering_channel">15</param>
-            <param name="steering_min">90</param>
-            <param name="steering_max">150</param>
+            <plugin>mock_components/GenericSystem</plugin>
         </xacro:unless>
 
       </hardware>
@@ -52,17 +48,17 @@
           </param>
         </hardware>
         <joint name="servo_1_link_joint">
+            <param name="channel">4</param>
             <command_interface name="position"/>
             <state_interface name="position">
-            <param name="channel">4</param>
               <!-- <param name="initial_value">${initial_positions['servo_1_link_joint']}</param> -->
             </state_interface>
             <!-- <state_interface name="velocity"/> -->
         </joint>
         <joint name="camera_bracket_link_joint">
+            <param name="channel">8</param>
             <command_interface name="position"/>
             <state_interface name="position">
-            <param name="channel">8</param>
               <!-- <param name="initial_value">${initial_positions['camera_bracket_link_joint']}</param> -->
             </state_interface>
             <!-- <state_interface name="velocity"/> -->
@@ -71,7 +67,7 @@
 
         <joint name="steer_front_left_joint">
           <param name="type">steer</param>
-          <param name="channel">2</param>
+          <param name="channel">6</param>
           <command_interface name="position">
             <param name="min">-0.35</param>
             <param name="max">0.35</param>
@@ -80,7 +76,7 @@
         </joint>
         <joint name="steer_front_right_joint">
           <param name="type">steer</param>
-            <param name="channel">2</param>
+            <param name="channel">3</param>
           <command_interface name="position">
             <param name="min">-0.35</param>
             <param name="max">0.35</param>

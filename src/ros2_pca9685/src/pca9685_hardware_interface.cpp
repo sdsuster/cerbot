@@ -69,6 +69,7 @@ PCA9685Hardware::on_init(const hardware_interface::HardwareComponentInterfacePar
 
         if (auto it = joint.parameters.find("PWM_PERIOD_US"); it != joint.parameters.end())
             config.PWM_PERIOD_US = std::stof(it->second);
+RCLCPP_INFO(rclcpp::get_logger("ServoLoader"), "Servo Ch: %d | Angle: %.1f to %.1f | Offset: %.1f, %.1f | US: %.1f to %.1f | PWM: %.1f", config.channel, config.min_angle, config.max_angle, config.offset_min, config.offset_max, config.min_us, config.max_us, config.PWM_PERIOD_US);
 
         servos.push_back(Servo(*pca9685_dev_, config));
 
@@ -138,7 +139,9 @@ hardware_interface::return_type PCA9685Hardware::write(
 {
     for (size_t i = 0; i < hw_commands_.size(); i++)
     {
-        servos[i].set_angle(hw_commands_[i]);
+        double angle_deg =
+            hw_commands_[i] * 180.0 / M_PI;
+        servos[i].set_angle(angle_deg);
     }
 
     return hardware_interface::return_type::OK;
