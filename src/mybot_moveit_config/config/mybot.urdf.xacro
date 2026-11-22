@@ -9,6 +9,6 @@
     <xacro:include filename="mybot.ros2_control.xacro" />
 
 
-    <!-- <xacro:mybot_ros2_control name="CameraArm" initial_positions_file="$(arg initial_positions_file)"/> -->
+    <xacro:mybot_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
 
 </robot>

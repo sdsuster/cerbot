@@ -50,7 +50,7 @@ namespace mybot_hardware{
             set_command(name, 0.0);
         }
 
-        servo = std::make_unique<mybot_driver::Servo>(steering_channel);
+        // servo = std::make_unique<mybot_driver::Servo>(steering_channel);
 
         RCLCPP_INFO(get_logger(), "Successfully configured!");
 

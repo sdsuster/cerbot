@@ -10,8 +10,9 @@
   <buildtool_depend>ament_cmake</buildtool_depend>
   <depend>hardware_interface</depend>
   <depend>pluginlib</depend>
-  <depend>mybot_driver</depend>
+  <!-- <depend>mybot_driver</depend> -->
   <depend>rclcpp</depend>
+  <depend>ros2_pca9685</depend>
   <depend>rclcpp_lifecycle</depend>
 
   <test_depend>ament_lint_auto</test_depend>

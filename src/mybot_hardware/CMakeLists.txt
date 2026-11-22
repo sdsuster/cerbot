@@ -13,7 +13,7 @@ find_package(ament_cmake REQUIRED)
 find_package(hardware_interface REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(pluginlib REQUIRED)
-find_package(mybot_driver REQUIRED)
+# find_package(mybot_driver REQUIRED)
 find_package(ros2_pca9685 REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
 add_library(
@@ -26,12 +26,12 @@ ament_target_dependencies(mybot_hardware
   rclcpp
   pluginlib
   rclcpp_lifecycle
-  mybot_driver
+  # mybot_driver
   ros2_pca9685
 )
 target_include_directories(mybot_hardware PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  $<BUILD_INTERFACE:${mybot_driver_INCLUDE_DIRS}>
+  # $<BUILD_INTERFACE:${mybot_driver_INCLUDE_DIRS}>
   $<BUILD_INTERFACE:${ros2_pca9685_INCLUDE_DIRS}>
   $<INSTALL_INTERFACE:include>
 )
