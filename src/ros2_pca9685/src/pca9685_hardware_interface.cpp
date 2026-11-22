@@ -64,6 +64,12 @@ PCA9685Hardware::on_init(const hardware_interface::HardwareComponentInterfacePar
         if (auto it = joint.parameters.find("min_us"); it != joint.parameters.end())
             config.min_us = std::stof(it->second);
 
+        if (auto it = joint.parameters.find("inversed");
+            it != joint.parameters.end())
+        {
+            config.inversed = (it->second == "true");
+        }
+
         if (auto it = joint.parameters.find("angle_offset"); it != joint.parameters.end())
             config.angle_offset = std::stof(it->second);
 

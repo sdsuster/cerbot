@@ -16,7 +16,7 @@ namespace ros2_pca9685{
         float offset_max = 0;
         float min_us = 500.f;
         float max_us = 2500.f;
-        bool inverse = false;
+        bool inversed = false;
         float PWM_PERIOD_US = 20000.0f;
     };
     class Servo {

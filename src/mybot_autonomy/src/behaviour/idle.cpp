@@ -155,7 +155,7 @@ namespace mybot_autonomy{
                     }
                     else
                     {
-                        RCLCPP_INFO(behavior_logger, "Camera move status: %s", detail.c_str());
+                        // RCLCPP_INFO(behavior_logger, "Camera move status: %s", detail.c_str());
                     }
 
                     if (status == CameraController::MoveStatus::Succeeded ||

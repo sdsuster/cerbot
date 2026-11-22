@@ -6,21 +6,20 @@ namespace ros2_pca9685{
     double Servo::degreeToDutyCycle(float degree)
     {
 
-        
+        const float servo_angle = degree + config.angle_offset;
 
-        const double angle = std::clamp(degree, limit_bot, limit_top);
+        const double angle = std::clamp(servo_angle, limit_bot, limit_top);
 
-        const float servo_angle = angle + config.angle_offset;
         double pulse_us = 0.0;
 
-        if(config.inverse) {
+        if(config.inversed) {
             pulse_us =
                 config.max_us -
-                (servo_angle / config.max_angle) * (config.max_us - config.min_us);
+                (angle / config.max_angle) * (config.max_us - config.min_us);
         } else {
             pulse_us =
                 config.min_us +
-                (servo_angle / config.max_angle) * (config.max_us - config.min_us);
+                (angle / config.max_angle) * (config.max_us - config.min_us);
 
         }
 

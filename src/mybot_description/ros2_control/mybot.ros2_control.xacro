@@ -58,6 +58,7 @@
         </joint>
         <joint name="camera_bracket_link_joint">
             <param name="channel">8</param>
+            <param name="inversed">true</param>
             <command_interface name="position"/>
             <state_interface name="position">
               <!-- <param name="initial_value">${initial_positions['camera_bracket_link_joint']}</param> -->
