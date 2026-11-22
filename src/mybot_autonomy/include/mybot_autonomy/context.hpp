@@ -1,11 +1,11 @@
 #pragma once
 
-#include "shared_interfaces/msg/arm_detect.hpp"
+#include "shared_interfaces/msg/detected_arm.hpp"
 
 namespace mybot_autonomy {
 
     struct Context{
-        shared_interfaces::msg::ArmDetect detected_arms;
+        shared_interfaces::msg::DetectedArm detected_arms;
     };
 
 }

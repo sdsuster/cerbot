@@ -14,7 +14,7 @@ find_package(rosidl_default_generators REQUIRED)
 
 set(msg_files
   "msg/Obj.msg"
-  "msg/DetectedObject.msg"
+  "msg/DetectedArm.msg"
 )
 
 rosidl_generate_interfaces(${PROJECT_NAME}

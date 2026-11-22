@@ -19,7 +19,7 @@ namespace mybot_autonomy {
     private:
         // ROS 2 callbacks
         void handCallback(
-            const shared_interfaces::msg::ArmDetect::SharedPtr msg);
+            const shared_interfaces::msg::DetectedArm::SharedPtr msg);
 
         void updateAutonomy();
 
@@ -31,7 +31,7 @@ namespace mybot_autonomy {
 
         // ROS 2 subscriber
         rclcpp::Subscription<
-            shared_interfaces::msg::ArmDetect
+            shared_interfaces::msg::DetectedArm
         >::SharedPtr hand_sub_;
 
         // Autonomy update timer

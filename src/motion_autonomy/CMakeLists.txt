@@ -13,16 +13,16 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(shared_interfaces REQUIRED)
 
-add_executable(arm_tracker src/arm_tracker.cpp)
+# add_executable(arm_tracker src/arm_tracker.cpp)
 
-ament_target_dependencies(arm_tracker
-    rclcpp
-    shared_interfaces
-)
-install(TARGETS
-  arm_tracker
-  DESTINATION lib/${PROJECT_NAME}
-)
+# ament_target_dependencies(arm_tracker
+#     rclcpp
+#     shared_interfaces
+# )
+# install(TARGETS
+#   arm_tracker
+#   DESTINATION lib/${PROJECT_NAME}
+# )
 
 
 if(BUILD_TESTING)

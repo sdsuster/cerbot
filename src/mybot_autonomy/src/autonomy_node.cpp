@@ -53,7 +53,7 @@ void AutonomyNode::initialize_behaviors()
 }
 
 void AutonomyNode::handCallback(
-    const shared_interfaces::msg::ArmDetect::SharedPtr msg)
+    const shared_interfaces::msg::DetectedArm::SharedPtr msg)
 {
     // context_.detected_arms.detected = msg->target_valid;
     // context_.detected_arms.pan_angle = msg->pan_angle;
