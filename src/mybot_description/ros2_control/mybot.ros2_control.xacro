@@ -49,6 +49,7 @@
         </hardware>
         <joint name="servo_1_link_joint">
             <param name="channel">4</param>
+            <param name="angle_offset">90</param>
             <command_interface name="position"/>
             <state_interface name="position">
               <!-- <param name="initial_value">${initial_positions['servo_1_link_joint']}</param> -->

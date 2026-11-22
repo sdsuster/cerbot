@@ -10,11 +10,13 @@ namespace ros2_pca9685{
     struct ServoConfig {
         int channel = 0;
         float min_angle = 0;
+        float angle_offset = 0;
         float max_angle = 180;
         float offset_min = 0;
         float offset_max = 0;
         float min_us = 500.f;
         float max_us = 2500.f;
+        bool inverse = false;
         float PWM_PERIOD_US = 20000.0f;
     };
     class Servo {

@@ -10,9 +10,19 @@ namespace ros2_pca9685{
 
         const double angle = std::clamp(degree, limit_bot, limit_top);
 
-        const double pulse_us =
-            config.min_us +
-            (angle / config.max_angle) * (config.max_us - config.min_us);
+        const float servo_angle = angle + config.angle_offset;
+        double pulse_us = 0.0;
+
+        if(config.inverse) {
+            pulse_us =
+                config.max_us -
+                (servo_angle / config.max_angle) * (config.max_us - config.min_us);
+        } else {
+            pulse_us =
+                config.min_us +
+                (servo_angle / config.max_angle) * (config.max_us - config.min_us);
+
+        }
 
         return (pulse_us / config.PWM_PERIOD_US) * 100.0;
     }

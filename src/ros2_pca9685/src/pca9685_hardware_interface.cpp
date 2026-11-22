@@ -64,6 +64,9 @@ PCA9685Hardware::on_init(const hardware_interface::HardwareComponentInterfacePar
         if (auto it = joint.parameters.find("min_us"); it != joint.parameters.end())
             config.min_us = std::stof(it->second);
 
+        if (auto it = joint.parameters.find("angle_offset"); it != joint.parameters.end())
+            config.angle_offset = std::stof(it->second);
+
         if (auto it = joint.parameters.find("max_us"); it != joint.parameters.end())
             config.max_us = std::stof(it->second);
 
