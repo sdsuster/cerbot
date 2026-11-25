@@ -14,11 +14,16 @@ find_package(ament_cmake REQUIRED)
 # find_package(<dependency> REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
+find_package(moveit_servo REQUIRED)
+find_package(control_msgs REQUIRED)
+find_package(control_toolbox REQUIRED)
+find_package(moveit_msgs REQUIRED)
 find_package(shared_interfaces REQUIRED)
 
 add_library(mybot_autonomy 
   src/behaviour/idle.cpp 
   src/behaviour/manager.cpp
+  src/behaviour/arm_tracking.cpp
   src/controller/camera.cpp
 )
 add_executable(autonomy_node 
@@ -26,9 +31,18 @@ add_executable(autonomy_node
 )
 
 ament_target_dependencies(mybot_autonomy 
-  rclcpp moveit_ros_planning_interface shared_interfaces)
+  rclcpp 
+  moveit_ros_planning_interface 
+  moveit_servo
+  shared_interfaces 
+  control_toolbox
+  control_msgs
+  moveit_msgs)
 ament_target_dependencies(autonomy_node 
-  rclcpp moveit_ros_planning_interface shared_interfaces)
+  rclcpp 
+  moveit_ros_planning_interface 
+  moveit_servo
+  shared_interfaces)
 
 target_link_libraries(autonomy_node mybot_autonomy)
 

@@ -1,6 +1,8 @@
 
 from launch import LaunchDescription
 from launch_ros.actions import Node
+import os
+from ament_index_python.packages import get_package_share_directory
 
 from moveit_configs_utils import MoveItConfigsBuilder
 
@@ -27,14 +29,19 @@ def generate_launch_description():
     #     ]
     # )
 
+    servo_config_yaml = os.path.join(
+        get_package_share_directory("mybot_moveit_config"),
+        "config",
+        "servo.yaml"
+    )
     # Start your autonomy application
     autonomy_node = Node(
         package="mybot_autonomy",
         executable="autonomy_node",
-        name="autonomy_node",
         output="screen",
         parameters=[
-            moveit_config.to_dict()
+            moveit_config.to_dict(),
+            servo_config_yaml,
         ]
     )
 

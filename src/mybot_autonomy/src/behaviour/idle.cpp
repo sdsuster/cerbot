@@ -118,25 +118,27 @@ namespace mybot_autonomy{
     void IdleBehaviour::moving_left()
     {
         // RCLCPP_INFO(logger, "Moving Left");
-        move_camera(65, 45);
+        move_camera(65, 55);
     }
     
     void IdleBehaviour::moving_right()
     {
         // RCLCPP_INFO(logger, "Moving Right");
-        move_camera(-65, 45);
+        move_camera(-65, 55);
 
     }
 
     void IdleBehaviour::moving_center()
     {
-        move_camera(0, 45);
+        move_camera(0, 55);
     }
 
     void IdleBehaviour::move_camera(double pan_degrees, double tilt_degrees)
     {
         if (!motion_started_)
         {
+            cam_controller_.joint_pan(.1);
+            return;
             motion_started_ = true;
             motion_done_->store(false);
             const auto completion = motion_done_;
@@ -166,6 +168,7 @@ namespace mybot_autonomy{
                     }
                 }
             );
+            return;
 
             if (!submitted)
             {

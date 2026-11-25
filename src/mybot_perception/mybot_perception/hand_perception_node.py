@@ -9,6 +9,7 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 
 from sensor_msgs.msg import Image
+from shared_interfaces.msg import DetectedArm, Obj
 from cv_bridge import CvBridge
 
 from mediapipe.tasks import python
@@ -30,7 +31,6 @@ class HandPerceptionNode(Node):
 
         if not os.path.exists(model_path):
             raise FileNotFoundError(f'Model not found: {model_path}')
-
         base_options = python.BaseOptions(
             model_asset_path=model_path,
             delegate=python.BaseOptions.Delegate.GPU
@@ -63,6 +63,13 @@ class HandPerceptionNode(Node):
             '/perception/hand_landmarks/image',
             qos_profile_sensor_data
         )
+        self.detected_arm_pub = self.create_publisher(
+            DetectedArm,
+            '/detected_arm',
+            qos_profile_sensor_data
+        )
+
+        self.detected_arms = []
 
         self.get_logger().info('Hand Perception Node started')
         self.get_logger().info(f'Model: {model_path}')
@@ -104,6 +111,8 @@ class HandPerceptionNode(Node):
             2
         )
 
+        return ((x_min+x_max)/2 , (y_min+y_max)/2)
+
     def image_callback(self, msg):
 
         try:
@@ -129,9 +138,12 @@ class HandPerceptionNode(Node):
 
             hand_count = len(result.hand_landmarks)
 
+            arms = []
+
             # Draw bounding boxes
             for index, landmarks in enumerate(result.hand_landmarks):
-                self.draw_bounding_box(frame, landmarks, index)
+                x, y = self.draw_bounding_box(frame, landmarks, index)
+                arms.append(Obj(x=x, y=y))
 
             # Draw detection count
             cv2.putText(
@@ -153,6 +165,20 @@ class HandPerceptionNode(Node):
             output_msg.header = msg.header
 
             self.image_pub.publish(output_msg)
+
+            if(arms.__len__() == 0):
+                if(self.detected_arms.__len__() != 0):
+                    self.detected_arm_pub.publish(DetectedArm())
+                
+            else:
+        
+                msg = DetectedArm()
+                msg.detected_arms = arms
+                
+                self.detected_arm_pub.publish(msg)
+
+            
+            self.detected_arms = arms
 
         except Exception as e:
             self.get_logger().error(

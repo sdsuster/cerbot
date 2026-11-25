@@ -55,7 +55,7 @@ class DetectedArmSubscriber : public rclcpp::Node
     }
     void set_image_height(int val) {
         image_height = val;
-        cx = image_height/2;
+        cy = image_height/2;
     }
     void topic_callback(const shared_interfaces::msg::DetectedObject msg) const
     {

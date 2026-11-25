@@ -1,0 +1,18 @@
+/**:
+  ros__parameters:
+    moveit_servo:
+      move_group_name: camera_arm
+      planning_frame: base_link
+      ee_frame_name: camera_bracket_collision_link
+
+      command_in_type: speed_units
+      publish_period: 0.01
+      incoming_command_timeout: 0.1
+
+      scale:
+        joint: 0.5
+
+      joint_topic: /joint_states
+
+      command_out_type: trajectory_msgs/JointTrajectory
+      command_out_topic: /camera_arm_controller/joint_trajectory
